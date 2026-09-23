@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"></helmet>
+<div style="display:inline-flex;align-items:center;gap:{{gap}}px;flex-direction:{{dir}};line-height:1">
+  <svg width="{{size}}" height="{{size}}" viewBox="0 0 64 64" role="img" aria-label="BlueCollar mark" style="display:block;flex-shrink:0"><polygon points="8,33 16,25 29,38 29,53" fill="{{c1}}"></polygon><polygon points="33,38 50,13 58,20 33,53" fill="{{c2}}"></polygon></svg>
+  <sc-if value="{{wordmark}}" hint-placeholder-val="{{ true }}"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:{{fs}}px;letter-spacing:-0.035em;color:{{tc}}">BlueCollar</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:320,&quot;height&quot;:120},&quot;size&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:40,&quot;tsType&quot;:&quot;number&quot;},&quot;color&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2A3FD1&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8C9AF5&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;textColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#15161B&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mono&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;row&quot;,&quot;stack&quot;],&quot;default&quot;:&quot;row&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, size = p.size ?? 40, stack = p.layout === 'stack';
+    const c1 = p.color ?? '#2A3FD1';
+    return {
+      size, c1, c2: p.mono ? c1 : (p.accent ?? '#8C9AF5'),
+      tc: p.textColor ?? '#15161B', wordmark: p.wordmark ?? true,
+      fs: Math.round(size * (stack ? 0.6 : 0.72)), gap: Math.round(size * (stack ? 0.3 : 0.22)),
+      dir: stack ? 'column' : 'row'
+    };
+  }
+}
+</script>
+</body>
+</html>

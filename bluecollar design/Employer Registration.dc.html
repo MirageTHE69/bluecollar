@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>body{margin:0;background:#F5F3EE;color:#15161B;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:#2A3FD1}a:hover{color:#15161B}@keyframes bcPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}</style></helmet>
+<nav style="max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px">
+  <a href="Landing Page.dc.html" aria-label="BlueCollar home" style="display:flex;text-decoration:none"><dc-import name="Logo" size="{{ 28 }}" hint-size="140px,28px"></dc-import></a>
+  <a href="Job Seeker Registration.dc.html" style="margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none">Looking for work?</a>
+</nav>
+<main style="max-width:820px;margin:0 auto;padding:24px 20px 96px;display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">HIRE WORKERS</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,6vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">Tell us who you need. See verified candidates first.</h1>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#3A3B42">Posting a requirement is free. You pay only when you confirm a hire.</p>
+  </div>
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="background:#FFFFFF;border:1px solid #2A3FD1;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:500;letter-spacing:-.02em">Requirement received.</div>
+      <div style="font-size:16px;line-height:1.6;color:#3A3B42">We'll share matching verified profiles with you. Each shows which checks it passed, and the per-hire fee is shown before you confirm anyone.</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5B5C63;letter-spacing:.03em;padding-bottom:10px;border-bottom:1px solid #DEDAD1">01 · COMPANY</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">Company name<input required="required" autocomplete="organization" style="min-height:54px;padding:0 16px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;font:400 17px 'Plus Jakarta Sans',sans-serif;color:#15161B;outline:none;transition:box-shadow .2s,border-color .2s" style-focus="border-color:#2A3FD1;box-shadow:0 0 0 4px #2A3FD126"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">Contact person<input required="required" autocomplete="name" style="min-height:54px;padding:0 16px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;font:400 17px 'Plus Jakarta Sans',sans-serif;color:#15161B;outline:none;transition:box-shadow .2s,border-color .2s" style-focus="border-color:#2A3FD1;box-shadow:0 0 0 4px #2A3FD126"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">Mobile<input type="tel" required="required" autocomplete="tel" style="min-height:54px;padding:0 16px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;font:400 17px 'Plus Jakarta Sans',sans-serif;color:#15161B;outline:none;transition:box-shadow .2s,border-color .2s" style-focus="border-color:#2A3FD1;box-shadow:0 0 0 4px #2A3FD126"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px">Email<input type="email" autocomplete="email" style="min-height:54px;padding:0 16px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;font:400 17px 'Plus Jakarta Sans',sans-serif;color:#15161B;outline:none;transition:box-shadow .2s,border-color .2s" style-focus="border-color:#2A3FD1;box-shadow:0 0 0 4px #2A3FD126"></label>
+          <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px"><span>GST / PAN <span style="font-weight:400;color:#5B5C63">(optional)</span></span><input style="min-height:54px;padding:0 16px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;font:400 17px 'Plus Jakarta Sans',sans-serif;color:#15161B;outline:none;text-transform:uppercase;transition:box-shadow .2s,border-color .2s" style-focus="border-color:#2A3FD1;box-shadow:0 0 0 4px #2A3FD126"></label>
+        </div>
+        <sc-for list="{{ g1 }}" as="g" hint-placeholder-count="1">
+          <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:16px;padding:0;margin-bottom:12px">{{ g.label }}</legend>
+            <div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:48px;padding:0 18px;border-radius:99px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;animation:{{ o.anim }};transition:background .2s,color .2s,border-color .2s">{{ o.t }}</button></sc-for></div>
+          </fieldset>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5B5C63;letter-spacing:.03em;padding-bottom:10px;border-bottom:1px solid #DEDAD1">02 · HIRING NEED</div>
+        <sc-for list="{{ g2 }}" as="g" hint-placeholder-count="3">
+          <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:16px;padding:0;margin-bottom:12px">{{ g.label }}</legend>
+            <div style="display:flex;flex-wrap:wrap;gap:10px"><sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:48px;padding:0 18px;border-radius:99px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;animation:{{ o.anim }};transition:background .2s,color .2s,border-color .2s">{{ o.t }}</button></sc-for></div>
+          </fieldset>
+        </sc-for>
+        <label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px;max-width:220px">How many people<div style="display:flex;min-height:54px;border:1px solid #CFCAC0;border-radius:8px;background:#FFFFFF;overflow:hidden"><button type="button" onClick="{{ dec }}" aria-label="Decrease" style="width:54px;border:0;background:#FAF9F6;font-size:22px;cursor:pointer;color:#15161B">−</button><input type="number" min="1" value="{{ qty }}" onChange="{{ setQty }}" style="flex:1;min-width:0;border:0;text-align:center;font:600 18px 'Plus Jakarta Sans',sans-serif;outline:none;color:#15161B"><button type="button" onClick="{{ inc }}" aria-label="Increase" style="width:54px;border:0;background:#FAF9F6;font-size:22px;cursor:pointer;color:#15161B">+</button></div></label>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid #DEDAD1;border-radius:10px;padding:18px 20px"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" style="flex-shrink:0;margin-top:1px"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#2A3FD1" stroke-width="1.8"></circle><path d="M8 13.5l3.5 3.5 6.5-7.5" fill="none" stroke="#2A3FD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size:15px;line-height:1.55">You'll see the exact fee before you confirm any hire. No surprises.</span></div>
+        <button type="submit" style="min-height:60px;border-radius:8px;border:0;background:#2A3FD1;color:#FFFFFF;font:700 18px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform .15s,background .2s" style-hover="background:#1F30A8" style-active="transform:scale(.97)">Submit requirement</button>
+        <p style="margin:0;font-size:13px;color:#5B5C63;text-align:center">By submitting you agree to the <a href="#">Employer Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      </div>
+    </form>
+  </sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sent: false, qty: 1, sel: { type: null, role: [], urg: null, city: null } };
+  chips(defs) {
+    const { sel } = this.state;
+    return defs.map(d => ({ label: d.label, opts: d.opts.map(t => {
+      const on = d.multi ? sel[d.k].includes(t) : sel[d.k] === t;
+      return { t, on, bg: on ? '#2A3FD1' : '#FFFFFF', fg: on ? '#FFFFFF' : '#15161B', bd: on ? '#2A3FD1' : '#CFCAC0', anim: on ? 'bcPop .32s ease' : 'none',
+        pick: () => this.setState(s => ({ sel: { ...s.sel, [d.k]: d.multi ? (on ? s.sel[d.k].filter(x => x !== t) : [...s.sel[d.k], t]) : (on ? null : t) } })) };
+    }) }));
+  }
+  renderVals() {
+    return {
+      g1: this.chips([{ k: 'type', label: 'Company type', opts: ['MSME', 'Contractor', 'Manufacturer', 'Logistics', 'Other'] }]),
+      g2: this.chips([
+        { k: 'role', label: 'Roles needed', multi: true, opts: ['Driver (LMV)', 'Driver (commercial)', 'Forklift operator', 'Warehouse helper', 'Picker / packer', 'Supervisor', 'Construction', 'Factory / machine', 'Security', 'Hospitality', 'Other'] },
+        { k: 'urg', label: 'How soon', opts: ['Immediate', 'This week', 'Flexible'] },
+        { k: 'city', label: 'City', opts: ['Ahmedabad', 'Vadodara', 'Other'] }
+      ]),
+      qty: this.state.qty,
+      inc: () => this.setState(s => ({ qty: s.qty + 1 })),
+      dec: () => this.setState(s => ({ qty: Math.max(1, s.qty - 1) })),
+      setQty: e => this.setState({ qty: Math.max(1, parseInt(e.target.value) || 1) }),
+      sent: this.state.sent, notSent: !this.state.sent,
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); window.scrollTo(0, 0); }
+    };
+  }
+}
+</script>
+</body>
+</html>

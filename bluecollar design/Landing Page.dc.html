@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>html{scroll-behavior:smooth}body{margin:0;background:#F5F3EE;color:#15161B;font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:#2A3FD1}a:hover{color:#15161B}
+@keyframes bcDrift1{0%{transform:translate(0,0) scale(1);border-radius:46% 54% 60% 40%}50%{transform:translate(60px,-40px) scale(1.1);border-radius:58% 42% 45% 55%}100%{transform:translate(-30px,30px) scale(.94);border-radius:40% 60% 52% 48%}}
+@keyframes bcDrift2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,40px) scale(1.15)}100%{transform:translate(40px,-20px) scale(.9)}}</style></helmet>
+
+<nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent">
+  <div style="max-width:1240px;margin:0 auto;padding:14px clamp(20px,4vw,48px);display:flex;align-items:center;gap:32px">
+    <a href="#top" aria-label="BlueCollar home" style="text-decoration:none;display:flex"><dc-import name="Logo" size="{{ 30 }}" hint-size="150px,30px"></dc-import></a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:26px;font-size:15px;font-weight:500">
+        <a href="#how" style="color:#2C2D33;text-decoration:none" style-hover="color:#2A3FD1">How it Works</a>
+        <a href="#trust" style="color:#2C2D33;text-decoration:none" style-hover="color:#2A3FD1">Trust &amp; Verification</a>
+        <a href="#categories" style="color:#2C2D33;text-decoration:none" style-hover="color:#2A3FD1">Categories</a>
+        <a href="#pricing" style="color:#2C2D33;text-decoration:none" style-hover="color:#2A3FD1">Pricing</a>
+        <a href="Contact Us.dc.html" style="color:#2C2D33;text-decoration:none" style-hover="color:#2A3FD1">Contact</a>
+      </div>
+    </sc-if>
+    <div style="margin-left:auto;display:flex;gap:10px">
+      <a href="Job Seeker Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #15161B;color:#15161B;text-decoration:none;font-weight:600;font-size:14px;transition:transform .15s" style-active="transform:scale(.97)">Find Work</a>
+      <a href="Employer Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;min-height:44px;padding:0 16px;border-radius:6px;background:#2A3FD1;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;transition:transform .15s,background .2s" style-hover="background:#1F30A8;color:#FFFFFF" style-active="transform:scale(.97)">Hire Workers</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" style="position:relative;overflow:hidden;padding:clamp(130px,16vw,190px) clamp(20px,4vw,48px) clamp(72px,9vw,120px)">
+  <div ref="{{ blobRef }}" style="position:absolute;inset:0;pointer-events:none;will-change:transform">{{ blobs }}</div>
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#15161B0a 1px,transparent 1px),linear-gradient(90deg,#15161B0a 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)"></div>
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div data-reveal="up" style="display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em"><span style="width:8px;height:8px;border-radius:50%;background:#E8912D"></span>NOW LAUNCHING · AHMEDABAD &amp; VADODARA</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(42px,6.2vw,84px);line-height:.98;letter-spacing:-.045em;margin:0">
+        <span data-reveal="up" data-delay="80" style="display:block">Verified drivers and</span>
+        <span data-reveal="up" data-delay="180" style="display:block">warehouse staff, hired</span>
+        <span data-reveal="up" data-delay="280" style="display:block;color:#2A3FD1">without a middleman.</span>
+      </h1>
+      <p data-reveal="up" data-delay="400" style="font-size:19px;line-height:1.6;color:#3A3B42;margin:0;max-width:540px;text-wrap:pretty">Verified work. Verified people. No middlemen. Every profile shows which checks it passed, and every employer sees the per-hire fee before confirming.</p>
+      <div data-reveal="up" data-delay="520" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="Employer Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:10px;min-height:56px;padding:0 26px;border-radius:6px;background:#2A3FD1;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;transition:transform .15s,background .2s" style-hover="background:#1F30A8;color:#FFFFFF" style-active="transform:scale(.97)">Hire Workers<span aria-hidden="true">→</span></a>
+        <a href="Job Seeker Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:10px;min-height:56px;padding:0 26px;border-radius:6px;background:#15161B;color:#F5F3EE;text-decoration:none;font-weight:600;font-size:17px;transition:transform .15s" style-hover="color:#FFFFFF" style-active="transform:scale(.97)">Find Work<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div data-reveal="up" data-delay="600" data-draw-group="1" style="justify-self:center;width:100%;max-width:420px;background:#FFFFFF;border:1px solid #DEDAD1;border-radius:10px;box-shadow:0 30px 60px -30px #2A3FD140;padding:28px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5B5C63">EXAMPLE PROFILE</span><span style="font-size:13px;font-weight:600;color:#2A3FD1;background:#2A3FD114;padding:5px 10px;border-radius:99px">Approved</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><div style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:500;letter-spacing:-.02em">Driver · LMV + Commercial</div><div style="font-size:15px;color:#5B5C63">3+ years · Vadodara</div></div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #ECE9E2">
+        <sc-for list="{{ cardChecks }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #ECE9E2">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="flex-shrink:0"><circle cx="13" cy="13" r="11.5" fill="none" stroke="{{ c.ring }}" stroke-width="1.5" stroke-dasharray="{{ c.dash }}"></circle><path data-draw="{{ c.delay }}" d="{{ c.path }}" fill="none" stroke="#2A3FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">{{ c.t }}</span><span style="font-size:13px;color:#5B5C63">{{ c.d }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px"><span style="color:#5B5C63">Per-hire fee</span><span style="font-weight:600">Shown before you confirm</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="trust" style="padding:0 clamp(20px,4vw,48px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border-top:1px solid #DEDAD1;border-bottom:1px solid #DEDAD1">
+    <sc-for list="{{ trust }}" as="t" hint-placeholder-count="4">
+      <div data-draw-group="1" style="padding:32px 28px 32px 0;display:flex;flex-direction:column;gap:14px">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path data-draw="0" d="{{ t.icon }}" fill="none" stroke="#2A3FD1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path data-draw="700" d="M14.5 17.5l2 2 4-4.5" fill="none" stroke="#E8912D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;letter-spacing:-.015em">{{ t.t }}</div>
+        <div style="font-size:15px;line-height:1.55;color:#4A4B52">{{ t.d }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="how" ref="{{ howRef }}" style="padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">HOW IT WORKS</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">Three steps on each side. Nothing happens off-screen.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px">
+      <sc-for list="{{ tracks }}" as="tr" hint-placeholder-count="2">
+        <div style="background:#FFFFFF;border:1px solid #DEDAD1;border-radius:10px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:28px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:500;letter-spacing:-.02em">{{ tr.title }}</div><a href="{{ tr.href }}" style="font-weight:600;font-size:15px;text-decoration:none;color:#2A3FD1">{{ tr.cta }} →</a></div>
+          <div style="position:relative;display:flex;flex-direction:column;gap:32px;padding-left:56px">
+            <div style="position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:#ECE9E2"></div>
+            <div data-line="1" style="position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:#2A3FD1;transform-origin:top;transform:scaleY(0)"></div>
+            <sc-for list="{{ tr.steps }}" as="s" hint-placeholder-count="3">
+              <div data-step="{{ $index }}" style="position:relative;display:flex;flex-direction:column;gap:6px;transition:opacity .5s,transform .5s">
+                <div style="position:absolute;left:-56px;top:-4px;width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:2px solid #2A3FD1;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#2A3FD1">{{ s.n }}</div>
+                <div style="font-weight:700;font-size:18px">{{ s.t }}</div>
+                <div style="font-size:15px;line-height:1.55;color:#4A4B52;text-wrap:pretty">{{ s.d }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:#15161B;color:#F5F3EE;padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px)">
+  <div style="position:absolute;left:-10%;bottom:-40%;width:55%;aspect-ratio:1;border-radius:50%;background:#2A3FD1;filter:blur(120px);opacity:.45;pointer-events:none"></div>
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#AEB8FF;letter-spacing:.03em">VERIFICATION, STEP BY STEP</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">"Verified" means these four checks. Employers see which ones passed.</h2>
+    </div>
+    <div data-draw-group="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0">
+      <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:18px;padding:0 24px 32px 0">
+          <div style="display:flex;align-items:center;gap:0">
+            <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="flex-shrink:0"><circle cx="28" cy="28" r="26" fill="none" stroke="{{ p.ring }}" stroke-width="2" stroke-dasharray="{{ p.dash }}"></circle><path data-draw="{{ p.delay }}" d="M18 28.5l7 7 13-15" fill="none" stroke="{{ p.check }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div style="flex:1;height:2px;background:linear-gradient(90deg,#6F80F7,#6F80F700);margin-left:12px"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#AEB8FF">{{ p.n }}</span><span style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:500;letter-spacing:-.015em">{{ p.t }}</span></div>
+          <div style="font-size:15px;line-height:1.6;color:#C9C8C2;text-wrap:pretty">{{ p.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="categories" style="padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div data-reveal="up" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">CATEGORIES</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">Built for every site, floor and shift.</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#4A4B52"><span style="width:10px;height:10px;border-radius:50%;background:#E8912D"></span>Live at launch. Others open city by city.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px">
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="8">
+        <div data-reveal="up" data-delay="{{ c.delay }}" style="position:relative;background:#FFFFFF;border:1px solid {{ c.border }};border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:18px;color:#15161B;transition:transform .25s,box-shadow .25s,color .25s,opacity .7s" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px -20px #15161B40;color:#2A3FD1">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ c.icon }}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div style="display:flex;flex-direction:column;gap:6px;color:#15161B"><div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;letter-spacing:-.015em">{{ c.t }}</div><div style="font-size:14px;line-height:1.5;color:#5B5C63">{{ c.roles }}</div></div>
+          <sc-if value="{{ c.live }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;color:#15161B;background:#E8912D;padding:4px 10px;border-radius:99px">Launch focus</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding:0 clamp(20px,4vw,48px) clamp(88px,11vw,140px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:56px;align-items:start">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">PRICING</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">Our fee, published. Paid once, per hire.</h2>
+      <p style="font-size:17px;line-height:1.6;color:#3A3B42;margin:0;text-wrap:pretty">Agencies usually add a margin to the worker's monthly wage, and you never see it. We charge a one-time fee per confirmed hire, by category. The exact amount is shown on screen before you confirm.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+        <div style="display:flex;gap:12px;font-size:15px"><span style="color:#2A3FD1;font-weight:700">✓</span>No fee to post a requirement or view verified profiles</div>
+        <div style="display:flex;gap:12px;font-size:15px"><span style="color:#2A3FD1;font-weight:700">✓</span>No monthly margin on the worker's wage</div>
+        <div style="display:flex;gap:12px;font-size:15px"><span style="color:#2A3FD1;font-weight:700">✓</span>No retainer, no minimum volume</div>
+      </div>
+    </div>
+    <div data-reveal="up" data-delay="120" style="background:#FFFFFF;border:1px solid #DEDAD1;border-radius:10px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid #DEDAD1;background:#FAF9F6"><span style="font-weight:600;font-size:15px">Per-hire fee by category</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A5410;border:1px dashed #C98A3D;padding:4px 8px;border-radius:4px">PLACEHOLDER FIGURES</span></div>
+      <sc-for list="{{ prices }}" as="p" hint-placeholder-count="6">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px;border-bottom:1px solid #ECE9E2">
+          <span style="font-size:16px;font-weight:500">{{ p.t }}</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums">₹<span data-count="{{ p.lo }}">{{ p.loF }}</span>–<span data-count="{{ p.hi }}">{{ p.hiF }}</span></span>
+        </div>
+      </sc-for>
+      <div style="padding:16px 24px;font-size:13px;color:#5B5C63;line-height:1.5">One-time, per confirmed hire, excluding GST. Final fee depends on role seniority and is shown before you confirm.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FFFFFF;border-top:1px solid #DEDAD1;border-bottom:1px solid #DEDAD1;padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px);overflow:hidden">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:16px;max-width:700px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">NOT A STAFFING AGENCY</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">A transparent hiring platform.</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.03em"><span style="color:#5B5C63">TRADITIONAL AGENCY</span><span style="color:#2A3FD1">BLUECOLLAR</span></div>
+      <sc-for list="{{ compare }}" as="r" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <div data-reveal="left" style="background:#F5F3EE;border-radius:8px;padding:22px 24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5C63">{{ r.k }}</span><span style="font-size:16px;line-height:1.5;color:#4A4B52">{{ r.old }}</span></div>
+          <div data-reveal="right" style="background:#2A3FD10F;border:1px solid #2A3FD133;border-radius:8px;padding:22px 24px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#2A3FD1">{{ r.k }}</span><span style="font-size:16px;line-height:1.5;color:#15161B;font-weight:500">{{ r.neu }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <p data-reveal="up" style="margin:0;font-size:15px;line-height:1.6;color:#4A4B52;max-width:820px;padding-top:8px;border-top:1px solid #ECE9E2">BlueCollar connects workers and employers; it is not the employer. The job, wages and working terms are agreed between the two of you. Personal data is collected only to verify and match, and handled in line with India's Digital Personal Data Protection Act, 2023. <a href="#">Read the Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<section style="padding:clamp(88px,11vw,140px) clamp(20px,4vw,48px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">WHY WE'RE BUILDING THIS</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A5410;border:1px dashed #C98A3D;padding:3px 8px;border-radius:4px">DRAFT · FOUNDER TO EDIT</span></div>
+      <p style="font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.02em;margin:0;text-wrap:pretty">Across the Ahmedabad–Vadodara corridor, most driver and warehouse jobs are filled through agents. The worker rarely knows what the employer pays. The employer rarely knows who is coming until the first shift. Both sides pay for that gap.</p>
+      <p style="font-size:17px;line-height:1.65;color:#3A3B42;margin:0;text-wrap:pretty">We're starting narrow on purpose: two cities, two categories, so every profile can be checked properly before we add more. The fee is on this page so nobody has to ask what it is.</p>
+      <div style="display:flex;align-items:center;gap:14px"><div style="width:48px;height:48px;border-radius:50%;background:repeating-linear-gradient(45deg,#E6E2D8 0 4px,#EFECE5 4px 8px)"></div><div><div style="font-weight:600">[Founder name]</div><div style="font-size:14px;color:#5B5C63">Founder, BlueCollar · Vadodara</div></div></div>
+    </div>
+    <div data-reveal="up" data-delay="120" style="align-self:start;border:1px dashed #B9B4A8;border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:500;letter-spacing:-.015em">Placements and reviews</div>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:#3A3B42">We're building this in the open. Real placements and reviews will appear here as they happen. Until then, this space stays empty rather than filled with anything made up.</p>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5B5C63">0 placements published · updated as they happen</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 clamp(20px,4vw,48px) clamp(88px,11vw,140px)">
+  <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:16px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A3FD1;letter-spacing:.03em">FAQ</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.04em;margin:0">The hard questions, answered.</h2>
+    </div>
+    <div style="border-bottom:1px solid #DEDAD1">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div style="border-top:1px solid #DEDAD1">
+          <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:18px 0;cursor:pointer;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-.015em;color:#15161B" style-hover="color:#2A3FD1">{{ f.q }}<span aria-hidden="true" style="flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid #DEDAD1;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .3s;transform:{{ f.rot }}">+</span></button>
+          <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows .35s ease"><div style="overflow:hidden"><p style="margin:0;padding:0 48px 26px 0;font-size:16px;line-height:1.65;color:#3A3B42;text-wrap:pretty">{{ f.a }}</p></div></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:#2A3FD1;color:#FFFFFF;padding:clamp(80px,10vw,128px) clamp(20px,4vw,48px)">
+  <svg viewBox="0 0 64 64" aria-hidden="true" style="position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:clamp(260px,40vw,560px);opacity:.14"><polygon points="8,33 16,25 29,38 29,53" fill="#FFFFFF"></polygon><polygon points="33,38 50,13 58,20 33,53" fill="#FFFFFF"></polygon></svg>
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <h2 data-reveal="up" style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,72px);line-height:1;letter-spacing:-.045em;margin:0;max-width:820px">See the people and the price before you commit.</h2>
+    <div data-reveal="up" data-delay="120" style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="Employer Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:10px;min-height:56px;padding:0 26px;border-radius:6px;background:#E8912D;color:#15161B;text-decoration:none;font-weight:700;font-size:17px;transition:transform .15s" style-hover="color:#15161B" style-active="transform:scale(.97)">Hire Workers<span aria-hidden="true">→</span></a>
+      <a href="Job Seeker Registration.dc.html" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:10px;min-height:56px;padding:0 26px;border-radius:6px;background:#FFFFFF;color:#15161B;text-decoration:none;font-weight:600;font-size:17px;transition:transform .15s" style-hover="color:#2A3FD1" style-active="transform:scale(.97)">Find Work<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#15161B;color:#C9C8C2;padding:64px clamp(20px,4vw,48px) 40px">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px;grid-column:span 1">
+        <dc-import name="Logo" size="{{ 30 }}" color="#6F80F7" accent="#C3CAFF" text-color="#F5F3EE" hint-size="150px,30px"></dc-import>
+        <div style="font-size:15px;line-height:1.55">Verified work. Verified people.<br>No middlemen.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+        <a href="#how" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">How it Works</a>
+        <a href="#trust" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Trust &amp; Verification</a>
+        <a href="#categories" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Categories</a>
+        <a href="#pricing" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Pricing</a>
+        <a href="Contact Us.dc.html" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+        <a href="#" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Worker Terms</a>
+        <a href="#" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Employer Terms</a>
+        <a href="#" style="color:#C9C8C2;text-decoration:none" style-hover="color:#FFFFFF">Privacy Policy</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:15px">
+        <span>Ahmedabad • Vadodara • Gujarat</span>
+        <span>[phone number]</span>
+        <span>[email address]</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid #2C2D33;padding-top:24px;font-size:13px;color:#8E8D88">© 2026 BlueCollar. A hiring platform, not an employer or staffing agency.</div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: 0, wide: true };
+  navRef = React.createRef(); blobRef = React.createRef(); howRef = React.createRef();
+
+  componentDidMount() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onResize = () => this.setState({ wide: window.innerWidth > 1020 });
+    this.onResize(); window.addEventListener('resize', this.onResize);
+    const init = () => {
+      const root = document;
+      if (!reduce) root.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el._r) return; el._r = 1;
+        const t = el.dataset.reveal, off = t === 'left' ? 'translateX(-48px)' : t === 'right' ? 'translateX(48px)' : 'translateY(22px)';
+        el.style.opacity = 0; el.style.transform = off;
+        el.style.transition = `opacity .7s cubic-bezier(.2,.7,.2,1) ${el.dataset.delay || 0}ms, transform .8s cubic-bezier(.2,.7,.2,1) ${el.dataset.delay || 0}ms`;
+        this.io.observe(el);
+      });
+      root.querySelectorAll('[data-draw]').forEach(p => {
+        if (p._d) return; p._d = 1;
+        const L = p.getTotalLength ? p.getTotalLength() : 100;
+        p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L;
+      });
+      root.querySelectorAll('[data-draw-group],[data-count]').forEach(el => { if (!el._g) { el._g = 1; this.io.observe(el); } });
+    };
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; this.io.unobserve(el);
+      if (el.dataset.reveal) { el.style.opacity = 1; el.style.transform = 'none'; }
+      if (el.dataset.drawGroup) el.querySelectorAll('[data-draw]').forEach(p => {
+        p.style.transition = `stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) ${(+p.dataset.draw || 0) + 250}ms`;
+        requestAnimationFrame(() => p.style.strokeDashoffset = 0);
+      });
+      if (el.dataset.count && !reduce) {
+        const to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+        const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)) / 50) * 50; el.textContent = (k === 1 ? to : v).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+    }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    init(); this.initT = setTimeout(init, 600);
+
+    this.onScroll = () => {
+      const y = window.scrollY, n = this.navRef.current;
+      if (n) { const s = y > 60; n.style.background = s ? 'rgba(245,243,238,.82)' : 'transparent'; n.style.backdropFilter = n.style.webkitBackdropFilter = s ? 'blur(14px)' : 'none'; n.style.borderBottomColor = s ? '#DEDAD1' : 'transparent'; }
+      if (this.blobRef.current && !reduce) this.blobRef.current.style.transform = `translateY(${y * 0.35}px)`;
+      const h = this.howRef.current;
+      if (h) {
+        const r = h.getBoundingClientRect(), vh = window.innerHeight;
+        const p = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height * 0.7)));
+        h.querySelectorAll('[data-line]').forEach(l => l.style.transform = `scaleY(${p})`);
+        h.querySelectorAll('[data-step]').forEach(s => { const on = p >= (+s.dataset.step) * 0.4 + 0.02; s.style.opacity = on ? 1 : 0.18; s.style.transform = on ? 'none' : 'translateY(10px)'; });
+      }
+    };
+    this.onScroll(); window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); this.io && this.io.disconnect(); clearTimeout(this.initT); }
+
+  renderVals() {
+    const h = React.createElement;
+    const blob = (s) => h('div', { style: { position: 'absolute', borderRadius: '50%', filter: 'blur(80px)', ...s } });
+    const blobs = h(React.Fragment, null,
+      blob({ right: '-6%', top: '-10%', width: '46vw', height: '46vw', maxWidth: 720, maxHeight: 720, background: '#2A3FD1', opacity: .28, animation: 'bcDrift1 18s ease-in-out infinite alternate' }),
+      blob({ right: '18%', top: '30%', width: '26vw', height: '26vw', maxWidth: 400, maxHeight: 400, background: '#8C9AF5', opacity: .35, animation: 'bcDrift2 14s ease-in-out infinite alternate' }),
+      blob({ left: '-10%', bottom: '-20%', width: '30vw', height: '30vw', background: '#AEB8FF', opacity: .25, animation: 'bcDrift1 20s ease-in-out infinite alternate-reverse' }));
+    const chk = 'M8 13.5l3.5 3.5 6.5-7.5';
+    const faqData = [
+      ['How is this different from a staffing agency?', "An agency places workers on its own payroll or adds a margin to their wage, and you don't see who is coming or what the margin is. BlueCollar shows you verified profiles before you commit, you hire directly, and you pay a published one-time fee per hire. There's no lock-in contract."],
+      ["What happens if a worker doesn't show up?", 'If a hired worker does not report on the agreed start date, we send a replacement from the verified pool at no extra fee within [replacement window, e.g. 7 days]. No-shows are recorded on the worker\'s profile.'],
+      ['Is my data safe?', "We collect only what's needed to verify and match: name, mobile number, ID for verification, and work details. Data is handled in line with the DPDP Act, 2023. ID documents are used for verification and not shown to employers; employers see that the check passed."],
+      ['How are workers verified?', 'Four checks: government ID matched to name and mobile number, skill and experience confirmed by our team, an optional reference call, then approval. Each profile lists which checks were completed.'],
+      ['What does it cost?', 'Registering and applying is free for job seekers. Employers pay a one-time fee per confirmed hire, by category, listed in the pricing table above. The exact fee is shown before you confirm.']
+    ];
+    const cats = [
+      ['Drivers', 'LMV, commercial, tempo, forklift', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M3.5 11h6 M14.5 11h6 M12 14.5V21', true],
+      ['Warehouse & Logistics', 'Pickers, packers, loaders, supervisors', 'M3 10l9-6 9 6v10H3z M8 20v-7h8v7 M8 16.5h8', true],
+      ['Construction', 'Masons, helpers, shuttering, site supervisors', 'M3 8h18v12H3z M3 14h18 M9 8v6 M15 14v6'],
+      ['Manufacturing', 'Machine operators, assembly, QC', 'M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z'],
+      ['Hospitality', 'Kitchen staff, stewards, housekeeping', 'M4 17h16 M5.5 17a6.5 6.5 0 0 1 13 0 M12 7.5v3 M3 20h18'],
+      ['Facility & Security', 'Guards, facility staff, cleaning crews', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],
+      ['Delivery', 'Two-wheeler riders, last-mile staff', 'M3 7.5l9-4 9 4v9l-9 4-9-4z M3 7.5l9 4 9-4 M12 11.5v9'],
+      ['Skilled Trades', 'Electricians, plumbers, welders, fitters', 'M13 3L5 13.5h6l-1 7.5 8-10.5h-6z']
+    ];
+    const prices = [['Drivers (LMV)', 1500, 2500], ['Drivers (commercial / heavy)', 2500, 4000], ['Forklift operators', 2000, 3000], ['Warehouse helpers & pickers', 800, 1500], ['Warehouse supervisors', 2500, 4000], ['Other categories', 800, 3000]];
+    return {
+      wide: this.state.wide, navRef: this.navRef, blobRef: this.blobRef, howRef: this.howRef, blobs,
+      cardChecks: [
+        { t: 'ID checked', d: 'Government ID matched to name and mobile', path: chk, delay: 0, ring: '#2A3FD1', dash: 'none' },
+        { t: 'Skill confirmed', d: 'Licence class and 3+ years verified', path: chk, delay: 350, ring: '#2A3FD1', dash: 'none' },
+        { t: 'Reference checked', d: 'Optional · previous fleet operator', path: chk, delay: 700, ring: '#8C9AF5', dash: '3 3' }
+      ],
+      trust: [
+        { t: 'ID & skill verified', d: 'Government ID matched and skill confirmed by our team before a profile goes live.', icon: 'M3 5.5h18v11H3z M6.5 9.5h5 M6.5 12.5h3.5' },
+        { t: 'Published per-hire fee', d: "Fees by category are listed on this page. You see the exact amount before you confirm.", icon: 'M3 11.5V4h7.5l8 8-4 4 M7 7.5a.5.5 0 1 0 1 0a.5.5 0 1 0-1 0' },
+        { t: 'No lock-in', d: 'No retainer and no minimum volume. You pay when you hire, not before.', icon: 'M5 11h11v6H5z M8 11V7.5a3.5 3.5 0 0 1 6.5-1.8' },
+        { t: 'Local support', d: 'A team in Vadodara you can call directly. [support number]', icon: 'M11 20s-6-5.2-6-10a6 6 0 0 1 12 0c0 1.2-.4 2.4-1 3.5 M11 7.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4z' }
+      ],
+      tracks: [
+        { title: 'For job seekers', cta: 'Find Work', href: 'Job Seeker Registration.dc.html', steps: [
+          { n: 1, t: 'Register in two minutes', d: 'Name, mobile number, skill and city. No CV needed.' },
+          { n: 2, t: 'Get verified', d: 'Upload your ID or licence. Our team confirms your skill by phone or in person.' },
+          { n: 3, t: 'Get called for jobs', d: 'Employers see your verified profile and contact you directly. You agree the wage with them.' }] },
+        { title: 'For employers', cta: 'Hire Workers', href: 'Employer Registration.dc.html', steps: [
+          { n: 1, t: 'Post what you need', d: 'Role, number of people, city and how soon.' },
+          { n: 2, t: 'Review verified candidates', d: 'See each profile and which checks it passed before you commit to anyone.' },
+          { n: 3, t: 'Hire and pay the listed fee', d: 'Confirm the hire, see the fee, pay once. Nothing is charged before this step.' }] }
+      ],
+      pipeline: [
+        { n: '01', t: 'ID checked', d: 'Government ID matched to the person, name and mobile number.', delay: 0, ring: '#6F80F7', check: '#FFFFFF', dash: 'none' },
+        { n: '02', t: 'Skill confirmed', d: 'Licence class, years of experience and a short practical or phone check by our team.', delay: 450, ring: '#6F80F7', check: '#FFFFFF', dash: 'none' },
+        { n: '03', t: 'Reference checked', d: 'Optional. A call to a past employer or contractor, when the worker provides one.', delay: 900, ring: '#6F80F7', check: '#AEB8FF', dash: '4 5' },
+        { n: '04', t: 'Approved', d: 'Profile goes live with each completed check listed. Employers see exactly what passed.', delay: 1350, ring: '#E8912D', check: '#E8912D', dash: 'none' }
+      ],
+      categories: cats.map((c, i) => ({ t: c[0], roles: c[1], icon: c[2], live: !!c[3], border: c[3] ? '#E8912D' : '#DEDAD1', delay: i * 60 })),
+      prices: prices.map(p => ({ t: p[0], lo: p[1], hi: p[2], loF: p[1].toLocaleString('en-IN'), hiF: p[2].toLocaleString('en-IN') })),
+      compare: [
+        { k: 'Pricing', old: 'A margin hidden inside the monthly wage bill.', neu: 'A one-time per-hire fee, published by category.' },
+        { k: 'Matching', old: 'Manual, by phone, often takes days.', neu: 'Filtered by category, city and verification status.' },
+        { k: 'Visibility', old: "You find out who's coming on the first day.", neu: 'Verified profiles visible before you commit.' },
+        { k: 'Contract', old: 'Long lock-in and minimum volumes.', neu: 'Pay only when you hire. No lock-in.' }
+      ],
+      faqs: faqData.map((f, i) => { const open = this.state.open === i; return { q: f[0], a: f[1], open, rows: open ? '1fr' : '0fr', rot: open ? 'rotate(45deg)' : 'none', toggle: () => this.setState({ open: open ? -1 : i }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
