@@ -1470,3 +1470,43 @@ fieldset.chips legend {
     font-size: 13px;
   }
 }
+
+/* ───────────── App areas (worker / employer / admin) ───────────── */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(245, 243, 238, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+.app-bar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.app-area {
+  color: var(--cobalt);
+}
+.app-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-x: auto;
+}
+.app-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.app-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 96px;
+}
