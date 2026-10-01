@@ -10,7 +10,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       nav={[
         { href: "/admin/verification", label: "Workers" },
         { href: "/admin/employers", label: "Employers" },
+        { href: "/admin/payments", label: "Payments" },
         { href: "/admin/messages", label: "Messages" },
+        { href: "/admin/settings", label: "Settings" },
       ]}
     >
       {children}

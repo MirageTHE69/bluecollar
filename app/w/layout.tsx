@@ -8,7 +8,16 @@ export default async function WorkerLayout({ children }: { children: React.React
   const dict = getDictionary(locale);
   return (
     <div className="seeker" lang={locale}>
-      <AppShell home="/w" area="" nav={[{ href: "/w", label: dict.common.home }]} logOutLabel={dict.common.logOut}>
+      <AppShell
+        home="/w"
+        area=""
+        nav={[
+          { href: "/w", label: dict.common.home },
+          { href: "/w/jobs", label: dict.common.jobs },
+          { href: "/w/applications", label: dict.common.applied },
+        ]}
+        logOutLabel={dict.common.logOut}
+      >
         {children}
       </AppShell>
     </div>

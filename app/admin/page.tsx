@@ -12,18 +12,21 @@ export default async function AdminHomePage() {
     return (await query).count ?? 0;
   };
 
-  const [pendingWorkers, verifiedWorkers, pendingEmployers, approvedEmployers, pendingDocs, messages] = await Promise.all([
+  const [pendingWorkers, verifiedWorkers, pendingEmployers, approvedEmployers, pendingDocs, messages, pendingPayments, openJobs] = await Promise.all([
     count("workers", "pending"),
     count("workers", "approved"),
     count("employers", "pending"),
     count("employers", "approved"),
     count("worker_documents", "pending"),
     count("contact_messages"),
+    count("payment_claims", "pending"),
+    count("jobs", "open"),
   ]);
 
   const tiles = [
     { href: "/admin/verification", n: pendingWorkers, label: "Workers waiting for verification", sub: `${verifiedWorkers} verified · ${pendingDocs} documents to review` },
     { href: "/admin/employers", n: pendingEmployers, label: "Employers waiting for approval", sub: `${approvedEmployers} approved` },
+    { href: "/admin/payments", n: pendingPayments, label: "Payments to confirm", sub: `${openJobs} open jobs on the platform` },
     { href: "/admin/messages", n: messages, label: "Contact messages", sub: "From the website contact form" },
   ];
 

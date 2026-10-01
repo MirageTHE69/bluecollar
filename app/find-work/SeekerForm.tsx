@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { signUpWorker, type FormState } from "@/app/actions/auth";
 import ChipGroup from "@/components/ChipGroup";
+import RolePicker from "@/components/RolePicker";
 import type { RoleOption, SectorOption } from "@/lib/data/taxonomy";
 import type { Dictionary } from "@/lib/i18n/en";
 import { uploadWorkerDocument } from "@/lib/upload-document";
@@ -25,14 +26,11 @@ export default function SeekerForm({ dict, launchRoles, sectors }: Props) {
   const [skills, setSkills] = useState<string[]>([]);
   const [exp, setExp] = useState<string[]>([]);
   const [city, setCity] = useState<string[]>([]);
-  const [sector, setSector] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadFailed, setUploadFailed] = useState(false);
   const finishing = useRef(false);
 
-  const roleOption = (r: RoleOption) => ({ value: String(r.id), label: dict.roles[r.name] ?? r.name });
-  const sectorRoles = sectors.find((s) => s.name === sector)?.roles ?? [];
 
   // Once the account exists, upload the document from the browser, then go home.
   useEffect(() => {
@@ -98,26 +96,18 @@ export default function SeekerForm({ dict, launchRoles, sectors }: Props) {
         <span className="field-hint">{t.passwordHint}</span>
       </label>
 
-      <ChipGroup label={t.skill} multi name="role" options={launchRoles.map(roleOption)} value={skills} onChange={setSkills} />
-
-      {sectors.length > 0 && (
-        <details className="more-work">
-          <summary>{t.moreWork}</summary>
-          <div className="stack" style={{ gap: 16, paddingTop: 16 }}>
-            <select className="field" value={sector} onChange={(e) => setSector(e.target.value)} aria-label={t.chooseSector}>
-              <option value="">{t.chooseSector}</option>
-              {sectors.map((s) => (
-                <option key={s.name} value={s.name}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-            {sectorRoles.length > 0 && (
-              <ChipGroup label={sector} multi options={sectorRoles.map(roleOption)} value={skills} onChange={setSkills} />
-            )}
-          </div>
-        </details>
-      )}
+      <RolePicker
+        label={t.skill}
+        moreLabel={t.moreWork}
+        chooseSectorLabel={t.chooseSector}
+        launchRoles={launchRoles}
+        sectors={sectors}
+        value={skills}
+        onChange={setSkills}
+        multi
+        name="role"
+        translations={dict.roles}
+      />
 
       <ChipGroup
         label={t.experience}

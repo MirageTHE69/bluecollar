@@ -1763,3 +1763,147 @@ fieldset.chips legend {
   border-color: var(--cobalt);
   color: var(--white);
 }
+
+/* ───────────── Jobs, candidates, wallet ───────────── */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.job-row {
+  gap: 12px;
+}
+.job-wage {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.candidate-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* A locked candidate has no photo on the page at all, only this stand-in. */
+.avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, #e6e2d8 0 4px, #efece5 4px 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--white);
+}
+.avatar.is-clear {
+  background: var(--cobalt);
+}
+.check-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #2a3fd10f;
+  border: 1px solid #2a3fd133;
+}
+.contact-phone {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.pay-details {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.qr {
+  flex-shrink: 0;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 0;
+}
+.chip.pack {
+  border-radius: 10px;
+}
+.amount {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.row > .amount.is-credit {
+  color: var(--cobalt);
+}
+.row > .amount.is-debit {
+  color: var(--ink);
+}
+.form-ok {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--cobalt);
+  background: #2a3fd10f;
+  color: var(--cobalt);
+  font-size: 15px;
+  font-weight: 600;
+}
+.reject-form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: min(100%, 280px);
+}
+.field.reason {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 15px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.price-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.price-grid th,
+.price-grid td {
+  padding: 8px 10px 8px 0;
+  text-align: left;
+  border-top: 1px solid var(--line-soft);
+}
+.price-grid thead th {
+  border-top: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.price-grid tbody th {
+  font-weight: 600;
+  min-width: 180px;
+}
+.price-grid .field {
+  width: 100%;
+  min-width: 110px;
+  min-height: 44px;
+  font-size: 16px;
+}
