@@ -1,17 +1,15 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
+import { sendContactMessage, type ContactState } from "@/app/actions/contact";
 import CheckCircle from "@/components/CheckCircle";
+import { en } from "@/lib/i18n/en";
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContactMessage, {});
+  const f = state.fields ?? {};
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-  };
-
-  if (sent) {
+  if (state.ok) {
     return (
       <div role="status" className="success-card" style={{ borderRadius: 10, flexDirection: "row", gap: 16, alignItems: "flex-start" }}>
         <CheckCircle size={32} stroke={1.5} check={2} />
@@ -26,24 +24,24 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} className="stack" style={{ gap: 20 }}>
+    <form action={formAction} className="stack" style={{ gap: 20 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: 20 }}>
         <label className="field-label">
           Name
-          <input className="field" required name="name" autoComplete="name" />
+          <input className="field" required name="name" autoComplete="name" defaultValue={f.name} />
         </label>
         <label className="field-label">
           Phone
-          <input className="field" type="tel" name="phone" autoComplete="tel" />
+          <input className="field" type="tel" name="phone" autoComplete="tel" defaultValue={f.phone} />
         </label>
       </div>
       <label className="field-label">
         Email
-        <input className="field" type="email" required name="email" autoComplete="email" />
+        <input className="field" type="email" required name="email" autoComplete="email" defaultValue={f.email} />
       </label>
       <label className="field-label">
         I am a
-        <select className="field" name="role" style={{ padding: "0 14px" }}>
+        <select className="field" name="role" style={{ padding: "0 14px" }} defaultValue={f.role || "Job Seeker"}>
           <option>Job Seeker</option>
           <option>Employer</option>
           <option>Other</option>
@@ -51,10 +49,20 @@ export default function ContactForm() {
       </label>
       <label className="field-label">
         Message
-        <textarea className="field" required name="message" rows={5} />
+        <textarea className="field" required name="message" rows={5} defaultValue={f.message} />
       </label>
-      <button type="submit" className="submit-btn" style={{ alignSelf: "flex-start", minHeight: 56, padding: "0 32px", borderRadius: 6, fontWeight: 600, fontSize: 17 }}>
-        Send message
+      {state.error && (
+        <p role="alert" className="form-error">
+          {state.error === "NOT_CONFIGURED" ? "The contact form is not open yet. Please call or email us." : en.errors[state.error]}
+        </p>
+      )}
+      <button
+        type="submit"
+        className="submit-btn"
+        disabled={pending}
+        style={{ alignSelf: "flex-start", minHeight: 56, padding: "0 32px", borderRadius: 6, fontWeight: 600, fontSize: 17 }}
+      >
+        {pending ? "Sending…" : "Send message"}
       </button>
     </form>
   );

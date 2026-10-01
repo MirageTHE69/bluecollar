@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Logo from "@/components/Logo";
+import { getProfile } from "@/lib/auth/dal";
+import { ROLE_HOME } from "@/lib/auth/roles";
 import { ROUTES } from "@/lib/landing-data";
 import EmployerForm from "./EmployerForm";
 
 export const metadata: Metadata = { title: "Hire Workers" };
 
-export default function EmployerRegistrationPage() {
+export default async function EmployerRegistrationPage() {
+  const profile = await getProfile();
+  if (profile) redirect(ROLE_HOME[profile.role]);
+
   return (
     <>
       <nav className="page-nav" style={{ maxWidth: 820 }}>
@@ -24,6 +30,9 @@ export default function EmployerRegistrationPage() {
             Tell us who you need. See verified candidates first.
           </h1>
           <p className="body-lg">Posting a requirement is free. You pay only when you confirm a hire.</p>
+          <p style={{ margin: 0, fontSize: 15 }}>
+            Already registered? <Link href="/login">Log in</Link>
+          </p>
         </div>
         <EmployerForm />
       </main>

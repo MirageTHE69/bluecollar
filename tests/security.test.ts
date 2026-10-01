@@ -68,17 +68,51 @@ describe("migrations", () => {
 
 describe("sign-up", () => {
   it("creates a worker or employer profile for the signed-in user, once", async () => {
-    const uid = await t.createUser("+919811111111");
-    const [first] = await t.as(user(uid), (q) => q("select * from register_profile('worker', 'hi')"));
+    const uid = await t.createUser("a@example.com");
+    const [first] = await t.as(user(uid), (q) => q("select * from register_profile('worker', '98111 11111', 'hi')"));
     expect(first).toMatchObject({ id: uid, role: "worker", phone: "+919811111111", locale: "hi" });
 
-    const [again] = await t.as(user(uid), (q) => q("select * from register_profile('employer')"));
-    expect(again).toMatchObject({ role: "worker" });
+    const [again] = await t.as(user(uid), (q) => q("select * from register_profile('employer', '9811111112')"));
+    expect(again).toMatchObject({ role: "worker", phone: "+919811111111" });
   });
 
   it("refuses to create an admin", async () => {
-    const uid = await t.createUser("+919822222222");
-    await expect(t.as(user(uid), (q) => q("select register_profile('admin')"))).rejects.toThrow("ROLE_NOT_ALLOWED");
+    const uid = await t.createUser("b@example.com");
+    await expect(t.as(user(uid), (q) => q("select register_profile('admin', '9822222222')"))).rejects.toThrow(
+      "ROLE_NOT_ALLOWED",
+    );
+  });
+
+  it("stores the mobile number in one format, however it is typed", async () => {
+    const forms = ["+91 98220 00001", "09822000002", "919822000003", "98220-00004"];
+    const stored: unknown[] = [];
+    for (const [i, phone] of forms.entries()) {
+      const uid = await t.createUser(`fmt${i}@example.com`);
+      const [p] = await t.as(user(uid), (q) => q("select phone from register_profile('worker', $1)", [phone]));
+      stored.push(p.phone);
+    }
+    expect(stored).toEqual(["+919822000001", "+919822000002", "+919822000003", "+919822000004"]);
+  });
+
+  it("rejects numbers that are not Indian mobile numbers", async () => {
+    const uid = await t.createUser("bad@example.com");
+    for (const phone of ["12345", "5822000001", "98220000011", "", "abcdefghij"]) {
+      await expect(
+        t.as(user(uid), (q) => q("select register_profile('worker', $1)", [phone])),
+        phone,
+      ).rejects.toThrow("INVALID_PHONE");
+    }
+  });
+
+  it("allows one account per mobile number and blocks changing it later", async () => {
+    const uid = await t.createUser("dup@example.com");
+    await expect(
+      t.as(user(uid), (q) => q("select register_profile('employer', '+919811111111')")),
+    ).rejects.toThrow("PHONE_IN_USE");
+
+    await expect(
+      t.as(user(id.worker), (q) => q("update profiles set phone = '+919999999999' where id = $1", [id.worker])),
+    ).rejects.toThrow("PROTECTED_FIELD");
   });
 
   it("does not let a user insert a profile directly or change their role", async () => {
@@ -96,7 +130,7 @@ describe("sign-up", () => {
 describe("verification status", () => {
   it("forces a self-registered worker to start unverified", async () => {
     const uid = await t.createUser("+919844444444");
-    await t.as(user(uid), (q) => q("select register_profile('worker')"));
+    await t.as(user(uid), (q) => q("select register_profile('worker', '9844444444')"));
     const [w] = await t.as(user(uid), (q) =>
       q(
         `insert into workers (id, full_name, city, experience, status, id_check, rating_avg, rating_count)
@@ -133,9 +167,33 @@ describe("verification status", () => {
     await t.query("insert into workers (id, full_name, city, experience) values ($1, 'To Verify', 'Vadodara', '1_3')", [uid]);
 
     const [w] = await t.as(user(id.admin), (q) =>
-      q("update workers set id_check = 'passed', status = 'approved' where id = $1 returning status, id_check", [uid]),
+      q(
+        `update workers set id_check = 'passed', skill_check = 'passed', status = 'approved'
+         where id = $1 returning status, id_check`,
+        [uid],
+      ),
     );
     expect(w).toEqual({ status: "approved", id_check: "passed" });
+  });
+
+  it("refuses to approve a worker whose ID or skill check has not passed, even for an admin", async () => {
+    const uid = await t.createUser("unchecked@example.com");
+    await t.query("insert into profiles (id, role) values ($1, 'worker')", [uid]);
+    await t.query("insert into workers (id, full_name, city, experience) values ($1, 'Unchecked', 'Vadodara', '1_3')", [uid]);
+
+    const approve = (set: string) =>
+      t.as(user(id.admin), (q) => q(`update workers set ${set} status = 'approved' where id = $1`, [uid]));
+
+    await expect(approve("")).rejects.toThrow("workers_approved_needs_checks");
+    await expect(approve("id_check = 'passed',")).rejects.toThrow("workers_approved_needs_checks");
+    await expect(approve("id_check = 'passed', skill_check = 'failed',")).rejects.toThrow("workers_approved_needs_checks");
+
+    // The reference check is optional.
+    await approve("id_check = 'passed', skill_check = 'passed',");
+    // Taking a required check back while still approved is refused too.
+    await expect(
+      t.as(user(id.admin), (q) => q("update workers set skill_check = 'failed' where id = $1", [uid])),
+    ).rejects.toThrow("workers_approved_needs_checks");
   });
 });
 
@@ -302,6 +360,80 @@ describe("wallet", () => {
   it("never allows a ledger row to be edited or deleted, even by trusted callers", async () => {
     await expect(t.as(SERVICE, (q) => q("update wallet_ledger set amount_paise = 1"))).rejects.toThrow("APPEND_ONLY");
     await expect(t.query("delete from wallet_ledger")).rejects.toThrow("APPEND_ONLY");
+  });
+});
+
+describe("documents", () => {
+  const upload = (name: string) => `insert into storage.objects (bucket_id, name) values ('worker-documents', '${name}')`;
+
+  it("lets a worker upload into their own folder only", async () => {
+    await t.as(user(id.pendingWorker), (q) => q(upload(`${id.pendingWorker}/licence.jpg`)));
+    await expect(t.as(user(id.pendingWorker), (q) => q(upload(`${id.worker}/licence.jpg`)))).rejects.toThrow(
+      /row-level security/,
+    );
+    await expect(t.as(user(id.employer), (q) => q(upload(`${id.pendingWorker}/x.jpg`)))).rejects.toThrow(
+      /row-level security/,
+    );
+  });
+
+  it("shows a file to its owner and to admins, never to employers or other workers", async () => {
+    const seen = async (who: string) => (await t.as(user(who), (q) => q("select name from storage.objects"))).length;
+    expect(await seen(id.pendingWorker)).toBe(1);
+    expect(await seen(id.admin)).toBe(1);
+    expect(await seen(id.employer)).toBe(0);
+    expect(await seen(id.worker)).toBe(0);
+  });
+
+  it("only accepts a document row that points into the worker's own folder, and starts it unreviewed", async () => {
+    await expect(
+      t.as(user(id.pendingWorker), (q) =>
+        q("insert into worker_documents (worker_id, kind, storage_path) values ($1, 'id_proof', $2)", [
+          id.pendingWorker,
+          `${id.worker}/licence.jpg`,
+        ]),
+      ),
+    ).rejects.toThrow(/row-level security/);
+
+    const [doc] = await t.as(user(id.pendingWorker), (q) =>
+      q(
+        `insert into worker_documents (worker_id, kind, storage_path, status, reviewed_by)
+         values ($1, 'driving_licence', $2, 'approved', $1) returning status, reviewed_by`,
+        [id.pendingWorker, `${id.pendingWorker}/licence.jpg`],
+      ),
+    );
+    expect(doc).toEqual({ status: "pending", reviewed_by: null });
+  });
+});
+
+describe("audit trail", () => {
+  it("records which admin changed a verification result, and from what to what", async () => {
+    await t.as(user(id.admin), (q) =>
+      q("update workers set id_check = 'passed', skill_check = 'pending' where id = $1", [id.pendingWorker]),
+    );
+    const [entry] = await t.query(
+      "select actor, action, entity, detail from audit_log where entity_id = $1 order by id desc limit 1",
+      [id.pendingWorker],
+    );
+    expect(entry).toEqual({
+      actor: id.admin,
+      action: "review",
+      entity: "workers",
+      detail: {
+        before: { id_check: "not_started", skill_check: "not_started" },
+        after: { id_check: "passed", skill_check: "pending" },
+      },
+    });
+  });
+
+  it("does not log edits that leave verification untouched", async () => {
+    const before = await t.query("select count(*)::int as n from audit_log");
+    await t.as(user(id.worker), (q) => q("update workers set available = false where id = $1", [id.worker]));
+    expect(await t.query("select count(*)::int as n from audit_log")).toEqual(before);
+  });
+
+  it("is readable by admins only", async () => {
+    expect(await t.as(user(id.worker), (q) => q("select * from audit_log"))).toHaveLength(0);
+    expect((await t.as(user(id.admin), (q) => q("select * from audit_log"))).length).toBeGreaterThan(0);
   });
 });
 

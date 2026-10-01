@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logOut } from "@/app/actions/auth";
 import Logo from "@/components/Logo";
 
 type NavItem = { href: string; label: string };
@@ -8,11 +9,13 @@ export default function AppShell({
   home,
   area,
   nav,
+  logOutLabel = "Log out",
   children,
 }: {
   home: string;
   area: string;
   nav: NavItem[];
+  logOutLabel?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -29,6 +32,9 @@ export default function AppShell({
                 {n.label}
               </Link>
             ))}
+            <form action={logOut}>
+              <button className="nav-link link-btn">{logOutLabel}</button>
+            </form>
           </nav>
         </div>
       </header>
