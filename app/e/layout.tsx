@@ -1,17 +1,25 @@
 import AppShell from "@/components/app/AppShell";
 import { requireRole } from "@/lib/auth/dal";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function EmployerLayout({ children }: { children: React.ReactNode }) {
-  await requireRole("employer");
+  const profile = await requireRole("employer");
+  const supabase = await createClient();
+  const [{ data: employer }, { count: waiting }] = await Promise.all([
+    supabase.from("employers").select("company_name, contact_person").eq("id", profile.id).maybeSingle(),
+    supabase.from("candidate_cards").select("*", { count: "exact", head: true }).eq("application_status", "applied").eq("unlocked", false),
+  ]);
+
   return (
     <AppShell
       home="/e"
-      area="EMPLOYER"
+      area="Employer"
       nav={[
-        { href: "/e", label: "Dashboard" },
-        { href: "/e/jobs", label: "Jobs" },
-        { href: "/e/wallet", label: "Wallet" },
+        { href: "/e", label: "Dashboard", icon: "dashboard" },
+        { href: "/e/jobs", label: "Jobs", icon: "jobs", badge: waiting ?? 0 },
+        { href: "/e/wallet", label: "Wallet", icon: "wallet" },
       ]}
+      user={{ name: employer?.company_name ?? "Your company", detail: employer?.contact_person }}
     >
       {children}
     </AppShell>

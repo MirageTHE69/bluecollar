@@ -10,6 +10,7 @@ export const en = {
     other: "Other",
     jobs: "Jobs",
     applied: "Applied",
+    workerArea: "Worker",
   },
   signup: {
     eyebrow: "FIND WORK · TAKES 2 MINUTES",

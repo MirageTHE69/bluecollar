@@ -103,7 +103,7 @@ export default async function WalletPage() {
             </ul>
           </div>
         ) : (
-          <p role="status" className="form-error" style={{ fontWeight: 400 }}>
+          <p role="status" className="notice">
             Our payment details are not published here yet. Please contact our team for the UPI ID or bank account to pay into.
           </p>
         )}

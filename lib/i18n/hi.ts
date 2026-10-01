@@ -10,6 +10,7 @@ export const hi: Dictionary = {
     other: "अन्य",
     jobs: "नौकरियाँ",
     applied: "आवेदन",
+    workerArea: "कामगार",
   },
   signup: {
     eyebrow: "काम खोजें · सिर्फ़ 2 मिनट",

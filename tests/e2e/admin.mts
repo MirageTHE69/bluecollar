@@ -35,7 +35,7 @@ await page.fill('input[name="password"]', PASSWORD);
 await page.click('button[type="submit"]');
 await page.waitForURL("**/admin");
 check("correct password lands on /admin", path() === "/admin");
-check("admin home shows the three queues", (await page.locator(".tile").count()) === 3);
+check("admin home shows the four queues", (await page.locator(".tile").count()) === 4);
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/admin-home.png` });
 
 for (const [url, heading] of [
@@ -53,7 +53,7 @@ check("admin is kept out of the worker area", path() === "/admin", path());
 await page.goto(`${BASE}/find-work`);
 check("signed-in admin is sent home from the sign-up page", path() === "/admin", path());
 
-await page.click("text=Log out");
+await page.locator(".logout-btn").click();
 await page.waitForURL(`${BASE}/`);
 await page.goto(`${BASE}/admin`);
 check("after logging out, /admin goes to /login again", path() === "/login", path());

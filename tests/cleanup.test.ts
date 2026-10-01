@@ -14,7 +14,7 @@ it("cleanup-test-data.sql removes test accounts and their money trail, and nothi
   const admin = await mk("owner@real.com", "admin");
   const realEmployer = await mk("real@company.com", "employer");
   const testEmployer = await mk("e2e-employer-1@example.com", "employer");
-  const testWorker = await mk("e2e-worker-1@example.com", "worker");
+  const testWorker = await mk("demo-worker@example.com", "worker");
 
   await t.query(
     `insert into employers (id, company_name, contact_person, city, status)

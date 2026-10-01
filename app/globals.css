@@ -1907,3 +1907,224 @@ fieldset.chips legend {
   min-height: 44px;
   font-size: 16px;
 }
+
+/* ───────────── App frame: sidebar ─────────────
+   Replaces the earlier top bar. Dark ink ground with a cobalt active state,
+   echoing the landing page's dark sections. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 22px 14px 16px;
+  background: var(--ink);
+  color: #c9c8c2;
+  overflow-y: auto;
+}
+.side-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 10px;
+}
+.side-area {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt-pale);
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9c8c2;
+  font: 600 15px var(--body);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.side-link:hover {
+  background: #ffffff12;
+  color: var(--white);
+}
+.side-link.is-active,
+.side-link.is-active:hover {
+  background: var(--cobalt);
+  color: var(--white);
+}
+.side-link:focus-visible {
+  outline: 2px solid var(--cobalt-pale);
+  outline-offset: 2px;
+}
+.side-icon {
+  flex-shrink: 0;
+}
+.side-label {
+  flex: 1;
+  white-space: nowrap;
+}
+.side-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.side-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #2c2d33;
+}
+.side-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px 8px;
+  min-width: 0;
+}
+.side-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2a3fd1;
+  color: var(--white);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.side-user-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.side-user-name {
+  color: var(--ground);
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side-user-detail {
+  font-size: 12px;
+  color: #8e8d88;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-shell .app-main {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0;
+  padding: 40px clamp(20px, 4vw, 48px) 96px;
+}
+
+/* Phones and small tablets: the sidebar becomes a top bar with a scrolling row of links. */
+@media (max-width: 900px) {
+  .app-shell {
+    display: block;
+  }
+  .side {
+    height: auto;
+    z-index: 40;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 14px 8px;
+    overflow: visible;
+  }
+  .side-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+  }
+  .side-foot {
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+  .side-user {
+    display: none;
+  }
+  .side-foot .side-label {
+    display: none;
+  }
+  .side-foot .side-link {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .side-nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .side-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .side-nav .side-link {
+    width: auto;
+    flex-shrink: 0;
+    min-height: 42px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .app-shell .app-main {
+    padding-top: 24px;
+  }
+}
+
+/* Information the reader should not miss, but which is not an error. */
+.notice {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--amber);
+  background: #e8912d1a;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}

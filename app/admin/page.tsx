@@ -24,7 +24,7 @@ export default async function AdminHomePage() {
   ]);
 
   const tiles = [
-    { href: "/admin/verification", n: pendingWorkers, label: "Workers waiting for verification", sub: `${verifiedWorkers} verified · ${pendingDocs} documents to review` },
+    { href: "/admin/verification", n: pendingWorkers, label: "Workers waiting for verification", sub: `${verifiedWorkers} verified · ${pendingDocs} ${pendingDocs === 1 ? "document" : "documents"} to review` },
     { href: "/admin/employers", n: pendingEmployers, label: "Employers waiting for approval", sub: `${approvedEmployers} approved` },
     { href: "/admin/payments", n: pendingPayments, label: "Payments to confirm", sub: `${openJobs} open jobs on the platform` },
     { href: "/admin/messages", n: messages, label: "Contact messages", sub: "From the website contact form" },

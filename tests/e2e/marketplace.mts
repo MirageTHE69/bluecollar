@@ -76,7 +76,7 @@ async function logIn(email: string, password: string, home: string) {
   await page.waitForURL(`**${home}`);
 }
 async function logOut() {
-  await page.locator(".app-nav button").click();
+  await page.locator(".logout-btn").click();
   await page.waitForURL(`${BASE}/`);
 }
 async function submitClaim(utr: string, amount?: string) {
@@ -134,7 +134,12 @@ try {
   await logIn(employer.email, PASSWORD, "/e");
   await page.goto(jobUrl);
   const locked = await page.content();
-  check("employer sees one candidate with checks and skills", (await page.locator(".candidate").count()) === 1 && locked.includes("Candidate 1") && locked.includes("✓ ID checked"));
+  const lockedText = await main();
+  check(
+    "employer sees one candidate with checks and skills",
+    (await page.locator(".candidate").count()) === 1 &&
+      ["Candidate 1", "✓ ID checked", "✓ Skill confirmed", "Reference checked: not done", "Skills: Forklift operator"].every((s) => lockedText.includes(s)),
+  );
   check(
     "the candidate's name and phone are not on the page before unlocking",
     ![worker.name, worker.phone, worker.phone.slice(3), worker.email].some((s) => locked.includes(s)),
@@ -142,7 +147,7 @@ try {
   check("the unlock button states the exact charge", (await page.locator('button:has-text("Unlock contact")').textContent())?.includes("₹116.82") ?? false);
   await shot("m2-candidate-locked");
   await page.click('button:has-text("Unlock contact")');
-  const short = (await page.locator(".form-error").textContent({ timeout: 20000 })) ?? "";
+  const short = (await page.locator("form .form-error").textContent({ timeout: 20000 })) ?? "";
   check("unlock is refused with an empty wallet", short.includes("balance is too low"), short.trim());
 
   // ───── Top up: claim → admin confirms ─────
@@ -154,7 +159,7 @@ try {
   const pendingWallet = await main();
   check("claim shows as being checked and the balance has not moved", pendingWallet.includes("Being checked") && pendingWallet.includes(UTR) && ((await page.textContent("h1")) ?? "").includes("₹0"));
   await submitClaim(UTR.toLowerCase());
-  const dup = (await page.locator(".form-error").textContent({ timeout: 20000 })) ?? "";
+  const dup = (await page.locator("form .form-error").textContent({ timeout: 20000 })) ?? "";
   check("the same reference number cannot be submitted twice", dup.includes("already been submitted"), dup.trim());
   await logOut();
 
@@ -241,6 +246,7 @@ try {
   await svc.from("platform_settings").update({ value: originalPayment }).eq("key", "payment_details");
   await svc.from("jobs").update({ status: "closed" }).eq("employer_id", employerId);
   await svc.from("employers").update({ status: "rejected" }).eq("id", employerId);
+  await svc.from("workers").update({ status: "rejected" }).eq("id", workerId);
   await svc.auth.admin.deleteUser(newbieId);
 }
 

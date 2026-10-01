@@ -49,7 +49,7 @@ async function logIn(email: string, password: string, home: string) {
   await page.waitForURL(`**${home}`);
 }
 async function logOut() {
-  await page.locator(".app-nav button").click();
+  await page.locator(".logout-btn").click();
   await page.waitForURL(`${BASE}/`);
 }
 
@@ -186,7 +186,11 @@ try {
   await logOut();
 
   await logIn(employer.email, PASSWORD, "/e");
-  check("employer now sees they are approved", ((await page.textContent("main")) ?? "").includes("Your account is approved"));
+  const approvedHome = (await page.textContent("main")) ?? "";
+  check(
+    "employer now sees the approved dashboard, with posting open",
+    approvedHome.includes("Open jobs") && approvedHome.includes("Wallet balance") && (await page.locator('a:has-text("Post a job")').count()) === 1,
+  );
   await logOut();
 
   // ───── Audit trail ─────

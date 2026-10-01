@@ -9,7 +9,8 @@
     "test": "vitest run",
     "taxonomy": "tsx scripts/build-taxonomy-sql.ts",
     "db:bundle": "tsx scripts/bundle-migrations.ts",
-    "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts"
+    "admin:create": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "demo:seed": "tsx --env-file=.env.local scripts/seed-demo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
