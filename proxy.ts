@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isProtectedPath } from "@/lib/auth/roles";
 import { isSupabaseConfigured, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
+import { nodeClientOptions } from "@/lib/supabase/node-options";
 
 /**
  * Keeps the Supabase session fresh and bounces signed-out visitors away from
@@ -18,6 +19,7 @@ export async function proxy(request: NextRequest) {
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    ...nodeClientOptions,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (toSet) => {
