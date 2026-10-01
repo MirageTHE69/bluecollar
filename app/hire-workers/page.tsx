@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Logo from "@/components/Logo";
-import { getProfile } from "@/lib/auth/dal";
-import { ROLE_HOME } from "@/lib/auth/roles";
 import { ROUTES } from "@/lib/landing-data";
 import EmployerForm from "./EmployerForm";
 
 export const metadata: Metadata = { title: "Hire Workers" };
 
 export default async function EmployerRegistrationPage() {
-  const profile = await getProfile();
-  if (profile) redirect(ROLE_HOME[profile.role]);
-
   return (
     <>
       <nav className="page-nav" style={{ maxWidth: 820 }}>

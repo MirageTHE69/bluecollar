@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import LanguageToggle from "@/components/LanguageToggle";
 import Logo from "@/components/Logo";
-import { getProfile } from "@/lib/auth/dal";
-import { ROLE_HOME } from "@/lib/auth/roles";
 import { getRoleOptions } from "@/lib/data/taxonomy";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { ROUTES } from "@/lib/landing-data";
@@ -13,9 +10,6 @@ import SeekerForm from "./SeekerForm";
 export const metadata: Metadata = { title: "Find Work" };
 
 export default async function JobSeekerRegistrationPage() {
-  const profile = await getProfile();
-  if (profile) redirect(ROLE_HOME[profile.role]);
-
   const locale = await getLocale();
   const dict = getDictionary(locale);
   const { launch, sectors } = await getRoleOptions();

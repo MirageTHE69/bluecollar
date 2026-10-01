@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isProtectedPath } from "@/lib/auth/roles";
+import { isProtectedPath, isSignUpPath } from "@/lib/auth/roles";
 import { isSupabaseConfigured, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 import { nodeClientOptions } from "@/lib/supabase/node-options";
 
@@ -31,7 +31,15 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
-  if (!data?.claims && isProtectedPath(request.nextUrl.pathname)) {
+  const { pathname } = request.nextUrl;
+  if (!data?.claims && isProtectedPath(pathname)) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+  // Someone already signed in has no use for the sign-up pages. /login works
+  // out their role and sends them home. This lives here, not in the pages:
+  // a page-level redirect would also fire on the re-render right after the
+  // sign-up action signs the user in, and cut off their document upload.
+  if (data?.claims && request.method === "GET" && isSignUpPath(pathname)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
   return response;
