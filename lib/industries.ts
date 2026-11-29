@@ -1,0 +1,277 @@
+/**
+ * The occupational master list shown on the site: 18 industries and their main roles.
+ * This is marketing content. The roles a worker can register for come from the
+ * database taxonomy (lib/taxonomy.ts), which opens up city by city.
+ */
+export type Industry = {
+  slug: string;
+  n: string;
+  t: string;
+  roles: string[];
+  icon: string;
+  /** Hiring now in the launch cities. */
+  live?: boolean;
+  /** Shown under the roles where a role needs specific qualifications. */
+  note?: string;
+};
+
+export const INDUSTRIES: Industry[] = [
+  {
+    slug: "transportation-logistics",
+    n: "01",
+    t: "Transportation & Logistics",
+    live: true,
+    roles: [
+      "Drivers: LMV, HMV, commercial, bus, delivery",
+      "Forklift and reach-truck operators",
+      "Warehouse pickers, packers and loaders",
+      "Inventory assistants and dispatch operators",
+      "Fleet and logistics supervisors",
+    ],
+    icon: "M2.5 6.5h11v9h-11z M13.5 9.5h4l3 3v3h-7 M6 18a1.7 1.7 0 1 0 0-.01 M17 18a1.7 1.7 0 1 0 0-.01",
+  },
+  {
+    slug: "manufacturing-production",
+    n: "02",
+    t: "Manufacturing & Production",
+    roles: [
+      "Machine operators",
+      "Assembly-line workers",
+      "CNC and VMC operators",
+      "Production assistants",
+      "Quality inspectors",
+      "Maintenance technicians",
+      "Packaging operators",
+    ],
+    icon: "M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z",
+  },
+  {
+    slug: "construction-infrastructure",
+    n: "03",
+    t: "Construction & Infrastructure",
+    roles: [
+      "Masons and bar benders",
+      "Shuttering carpenters",
+      "Electricians and plumbers",
+      "Equipment operators",
+      "Painters and tilers",
+      "Site supervisors",
+      "Scaffolding technicians",
+    ],
+    icon: "M3 8h18v12H3z M3 14h18 M9 8v6 M15 14v6",
+  },
+  {
+    slug: "electrical-electronics",
+    n: "04",
+    t: "Electrical & Electronics",
+    roles: [
+      "Industrial electricians",
+      "Panel wiring technicians",
+      "Electronics assemblers",
+      "Instrumentation technicians",
+      "PCB assembly operators",
+      "Testing technicians",
+      "Solar electrical technicians",
+    ],
+    icon: "M13 3L5 13.5h6l-1 7.5 8-10.5h-6z",
+  },
+  {
+    slug: "mechanical-fabrication",
+    n: "05",
+    t: "Mechanical & Fabrication",
+    roles: [
+      "Welders: MIG, TIG, arc",
+      "Fitters and turners",
+      "Fabricators",
+      "CNC machinists",
+      "Tool-room technicians",
+      "Mechanical maintenance workers",
+      "Precision inspection assistants",
+    ],
+    icon: "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M12 2.5v3 M12 18.5v3 M2.5 12h3 M18.5 12h3 M5.3 5.3l2.1 2.1 M16.6 16.6l2.1 2.1 M5.3 18.7l2.1-2.1 M16.6 7.4l2.1-2.1",
+  },
+  {
+    slug: "food-processing-fmcg",
+    n: "06",
+    t: "Food Processing & FMCG",
+    roles: [
+      "Food production operators",
+      "Bakery and confectionery workers",
+      "Dairy plant operators",
+      "Food packaging operators",
+      "Quality-control assistants",
+      "Cold-storage workers",
+      "Food laboratory assistants",
+    ],
+    icon: "M4 9h16l-1.5 11h-13z M8 9V6a4 4 0 0 1 8 0v3",
+  },
+  {
+    slug: "hospitality-tourism",
+    n: "07",
+    t: "Hospitality & Tourism",
+    roles: [
+      "Cooks and kitchen assistants",
+      "Stewards and waiters",
+      "Housekeeping staff",
+      "Front-office assistants",
+      "Laundry operators",
+      "Hotel maintenance staff",
+      "Tourism service assistants",
+    ],
+    icon: "M4 17h16 M5.5 17a6.5 6.5 0 0 1 13 0 M12 7.5v3 M3 20h18",
+  },
+  {
+    slug: "healthcare-support",
+    n: "08",
+    t: "Healthcare Support Services",
+    roles: [
+      "Patient-care assistants",
+      "Hospital attendants",
+      "Medical equipment support technicians",
+      "CSSD assistants",
+      "Ward assistants",
+      "Diagnostic support staff",
+      "Hospital housekeeping",
+    ],
+    note: "Clinical duties require appropriate qualifications and authorisation.",
+    icon: "M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9z",
+  },
+  {
+    slug: "facility-security",
+    n: "09",
+    t: "Facility Management & Security",
+    roles: [
+      "Housekeeping",
+      "Building maintenance",
+      "Security guards",
+      "Fire-safety support",
+      "Pest-control technicians",
+      "Lift and escalator maintenance assistants",
+      "Facility supervisors",
+    ],
+    icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  },
+  {
+    slug: "textile-garments-leather",
+    n: "10",
+    t: "Textile, Garments & Leather",
+    roles: [
+      "Sewing machine operators",
+      "Cutting operators",
+      "Embroidery workers",
+      "Garment quality inspectors",
+      "Textile machine operators",
+      "Finishing and packing workers",
+      "Leather goods technicians",
+    ],
+    icon: "M8.5 3.5L3 7l2 4 2.5-1V20.5h9V10l2.5 1 2-4-5.5-3.5c-.5 1.6-1.8 2.5-3.5 2.5s-3-.9-3.5-2.5z",
+  },
+  {
+    slug: "agriculture-allied",
+    n: "11",
+    t: "Agriculture & Allied Services",
+    roles: [
+      "Farm equipment operators",
+      "Irrigation technicians",
+      "Dairy farm workers",
+      "Poultry workers",
+      "Food grading and sorting operators",
+      "Agricultural machinery repair",
+      "Cold-chain handling workers",
+    ],
+    icon: "M12 21V9 M12 13c-4 0-6.5-2.5-6.5-6.5C9.5 6.5 12 9 12 13z M12 11c0-4 2.5-6.5 6.5-6.5C18.5 8.5 16 11 12 11z M5 21h14",
+  },
+  {
+    slug: "automotive-ev",
+    n: "12",
+    t: "Automotive & Electric Mobility",
+    roles: [
+      "Automobile mechanics",
+      "EV service assistants",
+      "Battery technicians",
+      "Vehicle diagnostic assistants",
+      "Tyre and alignment technicians",
+      "Automobile assembly workers",
+      "Charging-station technicians",
+    ],
+    icon: "M4 15.5V12l2-5h12l2 5v3.5z M2.5 12h19 M7 18.5a1.5 1.5 0 1 0 0-.01 M17 18.5a1.5 1.5 0 1 0 0-.01",
+  },
+  {
+    slug: "renewable-energy",
+    n: "13",
+    t: "Renewable Energy",
+    roles: [
+      "Solar installation technicians",
+      "Solar maintenance technicians",
+      "Inverter service assistants",
+      "Battery storage technicians",
+      "Wind-energy maintenance assistants",
+      "Energy monitoring operators",
+    ],
+    icon: "M3 14h18l-2.5-9h-13z M7.5 5l-1 9 M12 5v9 M16.5 5l1 9 M4.2 9.5h15.6 M12 14v6.5 M8 20.5h8",
+  },
+  {
+    slug: "electronics-semiconductor",
+    n: "14",
+    t: "Electronics & Semiconductor",
+    roles: [
+      "Electronics production operators",
+      "ESD assembly operators",
+      "Cleanroom production assistants",
+      "PCB testing assistants",
+      "Component inspection workers",
+      "Semiconductor process technicians",
+    ],
+    note: "Advanced fabrication roles require specialised training and controlled facilities.",
+    icon: "M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4",
+  },
+  {
+    slug: "automation-robotics",
+    n: "15",
+    t: "Advanced Automation & Robotics",
+    roles: [
+      "Robot-cell operators",
+      "PLC technicians",
+      "Industrial automation assistants",
+      "Machine-vision inspection operators",
+      "IIoT monitoring technicians",
+      "Predictive-maintenance assistants",
+    ],
+    icon: "M4 20.5h8 M8 20.5v-4 M8 16.5l5-6.5 M13 10l5 2.5 M8 16.5a1.5 1.5 0 1 0 0-.01 M13 10a1.5 1.5 0 1 0 0-.01 M18 12.5l2-2 M18 12.5l1 2.5",
+  },
+  {
+    slug: "retail-commercial",
+    n: "16",
+    t: "Retail & Commercial Services",
+    roles: ["Store assistants", "Cashiers", "Shelf-stockers", "Sales promoters", "Inventory assistants", "Customer support staff"],
+    icon: "M3.5 9.5L5 4h14l1.5 5.5 M3.5 9.5h17 M4.5 9.5V20h15V9.5 M9.5 20v-5.5h5V20",
+  },
+  {
+    slug: "telecom-digital",
+    n: "17",
+    t: "Telecom & Digital Infrastructure",
+    roles: [
+      "Fibre-optic technicians",
+      "Telecom installation assistants",
+      "Network cable technicians",
+      "CCTV installation technicians",
+      "Data-centre facility technicians",
+      "Network equipment maintenance assistants",
+    ],
+    icon: "M12 20.5V11 M8 20.5h8 M12 11l-4-7.5h8z M5.5 8a8 8 0 0 0 0 7 M18.5 8a8 8 0 0 1 0 7",
+  },
+  {
+    slug: "waste-recycling",
+    n: "18",
+    t: "Waste Management & Recycling",
+    roles: [
+      "Waste segregation operators",
+      "Recycling machine operators",
+      "E-waste processing assistants",
+      "Material recovery workers",
+      "Environmental monitoring assistants",
+      "Recycling plant maintenance staff",
+    ],
+    icon: "M4.5 7h15 M9.5 7V4.5h5V7 M6 7l1 13.5h10L18 7 M10 11v6 M14 11v6",
+  },
+];

@@ -1,35 +1,27 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import Faq from "@/components/landing/Faq";
-import LandingMotion from "@/components/landing/LandingMotion";
-import SiteNav from "@/components/landing/SiteNav";
+import MarketingPage, { Icon, SectionHead, StatusTag, Ticks, delay, draw } from "@/components/landing/MarketingPage";
+import { INDUSTRIES } from "@/lib/industries";
 import {
-  CARD_CHECKS,
-  CATEGORIES,
-  COMPARE,
-  NAV_LINKS,
+  AUDIENCES,
+  CURRENT_COVERAGE,
+  EMPLOYER_CAN,
+  FUTURE_COURSES,
+  PASSPORT_CHECKS,
+  PILLARS,
   PIPELINE,
   PRICES,
   ROUTES,
   TRACKS,
-  TRUST,
+  WHY,
   inr,
 } from "@/lib/landing-data";
 
-/** Stagger delay for a [data-reveal] element. */
-const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
-/** Extra delay before a [data-draw] stroke starts drawing. */
-const draw = (ms: number) => ({ "--draw": `${ms}ms` }) as CSSProperties;
-
 export default function LandingPage() {
   return (
-    <>
-      <LandingMotion />
-      <SiteNav />
-
-      {/* ───── Hero ───── */}
-      <header id="top" className="hero">
+    <MarketingPage>
+      {/* ───── 1 · Main banner ───── */}
+      <header id="top" className="hero hero-home">
         <div className="hero-blobs" data-parallax>
           <div className="blob blob-1" />
           <div className="blob blob-2" />
@@ -40,42 +32,64 @@ export default function LandingPage() {
           <div className="hero-copy">
             <div data-reveal="up" className="eyebrow hero-kicker">
               <span className="dot" />
-              NOW LAUNCHING · AHMEDABAD &amp; VADODARA
+              INDIA&apos;S WORKFORCE DEVELOPMENT PLATFORM
             </div>
             <h1>
-              <span data-reveal="up" style={delay(80)}>Verified drivers and</span>
-              <span data-reveal="up" style={delay(180)}>warehouse staff, hired</span>
-              <span data-reveal="up" style={delay(280)} className="accent">without a middleman.</span>
+              <span data-reveal="up" style={delay(80)}>Connecting India&apos;s</span>
+              <span data-reveal="up" style={delay(180)}>workforce with India&apos;s</span>
+              <span data-reveal="up" style={delay(280)} className="accent">opportunities.</span>
             </h1>
-            <p data-reveal="up" style={delay(400)} className="hero-lede">
-              Verified work. Verified people. No middlemen. Every profile shows which checks it passed, and every
-              employer sees the per-hire fee before confirming.
+            <p data-reveal="up" style={delay(360)} className="hero-tagline">
+              Learn Skills. Find Jobs. Build Careers. Hire Verified Talent.
+            </p>
+            <p data-reveal="up" style={delay(420)} className="hero-lede">
+              BlueCollar brings workers, employers, training institutions and industry partners together on one
+              platform. Whether you&apos;re looking for a job, searching for skilled workers, upgrading your skills or
+              building a training centre, BlueCollar helps you move forward.
             </p>
             <div data-reveal="up" style={delay(520)} className="btn-row">
-              <Link href={ROUTES.hire} className="btn btn-lg btn-primary">
+              <Link href={ROUTES.findWork} className="btn btn-lg btn-primary">
+                Find Jobs<span aria-hidden="true">→</span>
+              </Link>
+              <Link href={ROUTES.hire} className="btn btn-lg btn-ink">
                 Hire Workers<span aria-hidden="true">→</span>
               </Link>
-              <Link href={ROUTES.findWork} className="btn btn-lg btn-ink">
-                Find Work<span aria-hidden="true">→</span>
-              </Link>
             </div>
+            <div data-reveal="up" style={delay(600)} className="hero-links">
+              <Link href={ROUTES.skills}>Learn Skills →</Link>
+              <Link href={ROUTES.franchise}>Become a Partner →</Link>
+            </div>
+            <p data-reveal="up" style={delay(660)} className="coverage">
+              <span className="coverage-dot" />
+              {CURRENT_COVERAGE}
+            </p>
           </div>
 
           <div data-reveal="up" data-draw-group="1" style={delay(600)} className="profile-card">
             <div className="row-between">
-              <span className="mono-label">EXAMPLE PROFILE</span>
-              <span className="pill-approved">Approved</span>
+              <span className="mono-label">SAMPLE SKILL PASSPORT</span>
+              <span className="pill-approved">Profile live</span>
             </div>
             <div className="stack" style={{ gap: 4 }}>
-              <div className="profile-title">Driver · LMV + Commercial</div>
-              <div className="profile-sub">3+ years · Vadodara</div>
+              <div className="profile-title">Industrial Electrician</div>
+              <div className="profile-sub">ITI Electrician · 3 years · Vadodara</div>
             </div>
             <div className="check-list">
-              {CARD_CHECKS.map((c) => (
-                <div key={c.t} className="check-row">
+              {PASSPORT_CHECKS.map((c) => (
+                <div key={c.t} className={`check-row${c.done ? "" : " is-pending"}`}>
                   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                    <circle cx="13" cy="13" r="11.5" fill="none" stroke={c.ring} strokeWidth="1.5" strokeDasharray={c.dash} />
-                    <path data-draw="" pathLength={1} style={draw(c.delay)} d={c.path} fill="none" stroke="#2A3FD1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle
+                      cx="13"
+                      cy="13"
+                      r="11.5"
+                      fill="none"
+                      stroke={c.done ? "#2A3FD1" : "#B9B4A8"}
+                      strokeWidth="1.5"
+                      strokeDasharray={c.done ? "none" : "3 3"}
+                    />
+                    {c.done && (
+                      <path data-draw="" pathLength={1} style={draw(c.delay)} d={c.path} fill="none" stroke="#2A3FD1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    )}
                   </svg>
                   <div className="stack" style={{ gap: 2 }}>
                     <span className="check-title">{c.t}</span>
@@ -84,43 +98,210 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
-            <div className="row-between fee-line">
-              <span>Per-hire fee</span>
-              <span>Shown before you confirm</span>
+            <div className="fee-line card-note">
+              Each check is listed on its own. No blanket &ldquo;fully verified&rdquo; badge.
             </div>
           </div>
         </div>
       </header>
 
-      {/* ───── Trust strip ───── */}
-      <section id="trust" className="trust">
-        <div className="wrap trust-grid">
-          {TRUST.map((t) => (
-            <div key={t.t} data-draw-group="1" className="trust-item">
-              <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
-                <path data-draw="" pathLength={1} style={draw(0)} d={t.icon} fill="none" stroke="#2A3FD1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path data-draw="" pathLength={1} style={draw(700)} d="M14.5 17.5l2 2 4-4.5" fill="none" stroke="#E8912D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div className="item-title">{t.t}</div>
-              <div className="item-desc">{t.d}</div>
-            </div>
+      {/* ───── Six pillars ───── */}
+      <section className="trust" aria-label="What BlueCollar does">
+        <div className="wrap pillar-grid">
+          {PILLARS.map((p, i) => (
+            <Link key={p.n} href={p.href} className="pillar" data-reveal="up" style={delay(i * 60)}>
+              <span className="pillar-n">{p.n}</span>
+              <span className="pillar-t">{p.t}</span>
+              <span className="pillar-d">{p.d}</span>
+            </Link>
           ))}
+        </div>
+      </section>
+
+      {/* ───── 2 · Who we serve ───── */}
+      <section id="who" className="section">
+        <div className="wrap stack" style={{ gap: 48 }}>
+          <SectionHead eyebrow="WHO WE SERVE" title="One platform. Four important communities." />
+          <div className="aud-grid">
+            {AUDIENCES.map((a, i) => (
+              <Link key={a.t} href={a.href} className="aud-card" data-reveal="up" style={delay(i * 80)}>
+                <span className="aud-icon">
+                  <Icon d={a.icon} size={26} />
+                </span>
+                <span className="item-title">{a.t}</span>
+                <span className="item-desc">{a.d}</span>
+                <span className="aud-cta">{a.cta} →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 3 · Industries ───── */}
+      <section id="categories" className="band section">
+        <div className="wrap stack" style={{ gap: 48 }}>
+          <div data-reveal="up" className="cat-head">
+            <div className="section-head" style={{ maxWidth: 680 }}>
+              <div className="eyebrow">INDUSTRIES</div>
+              <h2 className="h2">Opportunities across industries and occupations.</h2>
+            </div>
+            <div className="legend">
+              <span className="dot" />
+              Hiring now in Ahmedabad &amp; Vadodara. Others open in phases.
+            </div>
+          </div>
+          <div className="ind-grid">
+            {INDUSTRIES.map((c, i) => (
+              <Link
+                key={c.slug}
+                href={`${ROUTES.industries}#${c.slug}`}
+                className={`ind-card${c.live ? " is-live" : ""}`}
+                data-reveal="up"
+                style={delay((i % 6) * 50)}
+              >
+                <span className="ind-icon">
+                  <Icon d={c.icon} size={24} />
+                </span>
+                <span className="ind-text">
+                  <span className="ind-t">{c.t}</span>
+                  <span className="ind-r">{c.roles
+                    .slice(0, 3)
+                    .map((r, j) => {
+                      const s = r.split(":")[0];
+                      return j > 0 && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+                    })
+                    .join(", ")}</span>
+                </span>
+                {c.live && <span className="cat-badge">Hiring now</span>}
+              </Link>
+            ))}
+          </div>
+          <div data-reveal="up">
+            <Link href={ROUTES.industries} className="btn btn-lg btn-outline">
+              Explore all 18 industries<span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 4 · Skill development ───── */}
+      <section id="skills" className="section">
+        <div className="wrap two-col">
+          <div className="stack" style={{ gap: 24 }}>
+            <SectionHead
+              eyebrow="SKILL DEVELOPMENT & FUTURE TECHNOLOGIES"
+              title="Learn today. Work tomorrow."
+              lede="Practical, industry-oriented learning pathways that prepare workers for changing workplace requirements, delivered through our own and partner-operated centres."
+            />
+            <div data-reveal="up" className="status-legend">
+              <span className="status st-available">Available</span>
+              <span className="status st-partner">Partner-delivered</span>
+              <span className="status st-upcoming">Upcoming</span>
+            </div>
+            <div data-reveal="up">
+              <Link href={ROUTES.skills} className="btn btn-lg btn-primary">
+                Explore Skill Development<span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div className="course-list">
+            {FUTURE_COURSES.map((c, i) => (
+              <div key={c.t} className="course-row" data-reveal="up" style={delay(i * 50)}>
+                <div className="stack" style={{ gap: 2 }}>
+                  <span className="course-t">{c.t}</span>
+                  <span className="course-d">{c.d}</span>
+                </div>
+                <StatusTag status={c.status} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 5 · Employer hiring solutions ───── */}
+      <section id="employers" className="section-tail">
+        <div className="wrap emp-panel">
+          <div className="stack" style={{ gap: 20 }}>
+            <div className="eyebrow">EMPLOYER HIRING SOLUTIONS</div>
+            <h2 className="h2">The right people. The right skills. The right time.</h2>
+            <p className="body-lg">
+              From a single driver to a full warehouse shift, find dependable workers through structured job postings,
+              verified profiles and recruitment services.
+            </p>
+            <div className="btn-row" style={{ paddingTop: 8 }}>
+              <Link href={ROUTES.hire} className="btn btn-lg btn-primary">
+                Post Your Requirement<span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div className="stack" style={{ gap: 14 }}>
+            <div className="mono-label">EMPLOYERS CAN</div>
+            <Ticks items={EMPLOYER_CAN} />
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 6 · Workforce RFQs ───── */}
+      <section id="rfq" className="dark section">
+        <div className="dark-glow" />
+        <div className="wrap two-col" style={{ position: "relative", alignItems: "center" }}>
+          <div data-reveal="up" className="stack" style={{ gap: 24 }}>
+            <div className="eyebrow">WORKFORCE RFQs · B2B</div>
+            <h2 className="h2">Looking for 10, 50, 100 or 500 workers? Let the right partners respond.</h2>
+            <p className="body-lg on-dark">
+              Publish one structured workforce requirement and receive proposals from verified manpower suppliers and
+              recruitment partners. Your company is verified before any partner sees the request.
+            </p>
+            <div className="btn-row">
+              <Link href={`${ROUTES.rfq}#post`} className="btn btn-lg btn-amber">
+                Submit Workforce RFQ<span aria-hidden="true">→</span>
+              </Link>
+              <Link href={`${ROUTES.rfq}#how`} className="btn btn-lg btn-ghost-dark">
+                How it works
+              </Link>
+            </div>
+          </div>
+          <div data-reveal="up" style={delay(150)} className="rfq-card">
+            <div className="row-between">
+              <span className="mono-label on-dark-muted">SAMPLE RFQ</span>
+              <span className="tag-draft on-dark-tag">ILLUSTRATIVE</span>
+            </div>
+            <div className="rfq-title">Warehouse expansion · Sanand, Gujarat</div>
+            <div className="rfq-rows">
+              {[
+                ["Roles", "Pickers, packers, forklift operators, supervisors"],
+                ["Headcount", "120 workers"],
+                ["Shifts", "Rotational, 3 shifts"],
+                ["Duration", "6–12 months"],
+                ["Engagement", "Contract staffing"],
+                ["Deployment", "Within 30 days"],
+              ].map(([k, v]) => (
+                <div key={k} className="rfq-row">
+                  <span>{k}</span>
+                  <span>{v}</span>
+                </div>
+              ))}
+            </div>
+            <div className="rfq-foot">
+              <span>Quotes from verified partners</span>
+              <span className="rfq-count">Compare &amp; award</span>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ───── How it works ───── */}
       <section id="how" data-how className="section">
         <div className="wrap stack" style={{ gap: 56 }}>
-          <div data-reveal="up" className="section-head" style={{ maxWidth: 680 }}>
-            <div className="eyebrow">HOW IT WORKS</div>
-            <h2 className="h2">Three steps on each side. Nothing happens off-screen.</h2>
-          </div>
+          <SectionHead eyebrow="HOW IT WORKS" title="Three steps on each side. Nothing happens off-screen." max={680} />
           <div className="tracks">
             {TRACKS.map((tr) => (
               <div key={tr.title} className="track">
                 <div className="track-head">
                   <div className="track-title">{tr.title}</div>
-                  <Link href={tr.href} className="track-cta">{tr.cta} →</Link>
+                  <Link href={tr.href} className="track-cta">
+                    {tr.cta} →
+                  </Link>
                 </div>
                 <div className="steps">
                   <div className="steps-rail" />
@@ -139,13 +320,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ───── Verification pipeline ───── */}
-      <section className="dark section">
+      {/* ───── Verification ───── */}
+      <section id="trust" className="dark section">
         <div className="dark-glow" />
         <div className="wrap stack" style={{ position: "relative", gap: 56 }}>
-          <div data-reveal="up" className="section-head" style={{ maxWidth: 760 }}>
-            <div className="eyebrow">VERIFICATION, STEP BY STEP</div>
-            <h2 className="h2">&ldquo;Verified&rdquo; means these four checks. Employers see which ones passed.</h2>
+          <div data-reveal="up" className="cat-head">
+            <div className="section-head" style={{ maxWidth: 760 }}>
+              <div className="eyebrow">VERIFICATION, STEP BY STEP</div>
+              <h2 className="h2">&ldquo;Verified&rdquo; means specific checks. Employers see which ones passed.</h2>
+            </div>
+            <Link href={ROUTES.verification} className="track-cta on-dark-link">
+              The Skill Passport →
+            </Link>
           </div>
           <div data-draw-group="1" className="pipeline">
             {PIPELINE.map((p) => (
@@ -168,40 +354,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ───── Categories ───── */}
-      <section id="categories" className="section">
-        <div className="wrap stack" style={{ gap: 48 }}>
-          <div data-reveal="up" className="cat-head">
-            <div className="section-head" style={{ maxWidth: 640 }}>
-              <div className="eyebrow">CATEGORIES</div>
-              <h2 className="h2">Built for every site, floor and shift.</h2>
-            </div>
-            <div className="legend">
-              <span className="dot" />
-              Live at launch. Others open city by city.
-            </div>
-          </div>
-          <div className="cat-grid">
-            {CATEGORIES.map((c, i) => (
-              <div key={c.t} data-reveal="up" style={delay(i * 60)}>
-                <div className={`cat-card${c.live ? " is-live" : ""}`}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={c.icon} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <div className="cat-text">
-                    <div className="item-title">{c.t}</div>
-                    <div className="cat-roles">{c.roles}</div>
-                  </div>
-                  {c.live && <span className="cat-badge">Launch focus</span>}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ───── Pricing ───── */}
-      <section id="pricing" className="section-tail">
+      <section id="pricing" className="section">
         <div className="wrap two-col">
           <div data-reveal="up" className="stack" style={{ gap: 20 }}>
             <div className="eyebrow">PRICING</div>
@@ -210,11 +364,14 @@ export default function LandingPage() {
               Agencies usually add a margin to the worker&apos;s monthly wage, and you never see it. We charge a one-time
               fee per confirmed hire, by category. The exact amount is shown on screen before you confirm.
             </p>
-            <div className="ticks">
-              <div className="tick"><span>✓</span>No fee to post a requirement or view verified profiles</div>
-              <div className="tick"><span>✓</span>No monthly margin on the worker&apos;s wage</div>
-              <div className="tick"><span>✓</span>No retainer, no minimum volume</div>
-            </div>
+            <Ticks
+              items={[
+                "Free for workers: registration and applications cost nothing",
+                "No fee to post a requirement or view verified profiles",
+                "No monthly margin on the worker's wage",
+                "Bulk requirements are quoted separately through RFQs",
+              ]}
+            />
           </div>
           <div data-reveal="up" style={delay(120)} className="price-table">
             <div className="price-head">
@@ -237,141 +394,54 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ───── Not an agency ───── */}
-      <section className="compare section">
+      {/* ───── 7 · Why BlueCollar ───── */}
+      <section className="band section">
         <div className="wrap stack" style={{ gap: 48 }}>
-          <div data-reveal="up" className="section-head" style={{ maxWidth: 700 }}>
-            <div className="eyebrow">NOT A STAFFING AGENCY</div>
-            <h2 className="h2">A transparent hiring platform.</h2>
-          </div>
-          <div className="stack" style={{ gap: 12 }}>
-            <div className="cmp-grid cmp-labels">
-              <span>TRADITIONAL AGENCY</span>
-              <span>BLUECOLLAR</span>
-            </div>
-            {COMPARE.map((r) => (
-              <div key={r.k} className="cmp-grid">
-                <div data-reveal="left" className="cmp-cell cmp-old">
-                  <span className="cmp-k">{r.k}</span>
-                  <span className="cmp-v">{r.old}</span>
-                </div>
-                <div data-reveal="right" className="cmp-cell cmp-new">
-                  <span className="cmp-k">{r.k}</span>
-                  <span className="cmp-v">{r.neu}</span>
-                </div>
+          <SectionHead eyebrow="WHY BLUECOLLAR" title="Built on verification, transparency and skills." />
+          <div className="why-grid">
+            {WHY.map((w, i) => (
+              <div key={w.t} className="why-item" data-reveal="up" style={delay((i % 4) * 60)}>
+                <span className="why-n">{String(i + 1).padStart(2, "0")}</span>
+                <div className="item-title">{w.t}</div>
+                <div className="item-desc">{w.d}</div>
               </div>
             ))}
-          </div>
-          <p data-reveal="up" className="disclaimer">
-            BlueCollar connects workers and employers; it is not the employer. The job, wages and working terms are
-            agreed between the two of you. Personal data is collected only to verify and match, and handled in line
-            with India&apos;s Digital Personal Data Protection Act, 2023. <a href="#">Read the Privacy Policy</a>.
-          </p>
-        </div>
-      </section>
-
-      {/* ───── Founder note ───── */}
-      <section className="section">
-        <div className="wrap hero-inner" style={{ alignItems: "stretch" }}>
-          <div data-reveal="up" className="stack" style={{ gap: 24 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <span className="eyebrow">WHY WE&apos;RE BUILDING THIS</span>
-              <span className="tag-draft" style={{ padding: "3px 8px" }}>DRAFT · FOUNDER TO EDIT</span>
-            </div>
-            <p className="founder-quote">
-              Across the Ahmedabad–Vadodara corridor, most driver and warehouse jobs are filled through agents. The
-              worker rarely knows what the employer pays. The employer rarely knows who is coming until the first
-              shift. Both sides pay for that gap.
-            </p>
-            <p className="body-lg" style={{ lineHeight: 1.65 }}>
-              We&apos;re starting narrow on purpose: two cities, two categories, so every profile can be checked
-              properly before we add more. The fee is on this page so nobody has to ask what it is.
-            </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <div className="founder-avatar" />
-              <div>
-                <div style={{ fontWeight: 600 }}>[Founder name]</div>
-                <div style={{ fontSize: 14, color: "var(--muted)" }}>Founder, BlueCollar · Vadodara</div>
-              </div>
-            </div>
-          </div>
-          <div data-reveal="up" style={delay(120)} className="placeholder-box">
-            <div className="item-title" style={{ fontSize: 22 }}>Placements and reviews</div>
-            <p className="body-lg" style={{ fontSize: 16 }}>
-              We&apos;re building this in the open. Real placements and reviews will appear here as they happen. Until
-              then, this space stays empty rather than filled with anything made up.
-            </p>
-            <div className="mono-label" style={{ fontSize: 13 }}>0 placements published · updated as they happen</div>
           </div>
         </div>
       </section>
 
       {/* ───── FAQ ───── */}
-      <section className="section-tail">
+      <section className="section">
         <div className="stack" style={{ maxWidth: 880, margin: "0 auto", gap: 40 }}>
-          <div data-reveal="up" className="section-head">
-            <div className="eyebrow">FAQ</div>
-            <h2 className="h2">The hard questions, answered.</h2>
-          </div>
+          <SectionHead eyebrow="FAQ" title="The hard questions, answered." />
           <Faq />
         </div>
       </section>
 
-      {/* ───── Final CTA ───── */}
+      {/* ───── 8 · Join the network ───── */}
       <section className="cta">
         <svg viewBox="0 0 64 64" aria-hidden="true" className="cta-mark">
           <polygon points="8,33 16,25 29,38 29,53" fill="#FFFFFF" />
           <polygon points="33,38 50,13 58,20 33,53" fill="#FFFFFF" />
         </svg>
-        <div className="wrap stack" style={{ position: "relative", gap: 32 }}>
-          <h2 data-reveal="up">See the people and the price before you commit.</h2>
+        <div className="wrap stack" style={{ position: "relative", gap: 24 }}>
+          <div className="eyebrow cta-eyebrow">JOIN THE BLUECOLLAR NETWORK</div>
+          <h2 data-reveal="up">Be part of India&apos;s changing workforce ecosystem.</h2>
+          <p data-reveal="up" className="cta-lede">
+            Workers, employers, training institutions, recruitment partners and franchise entrepreneurs are invited to
+            join.
+          </p>
           <div data-reveal="up" style={delay(120)} className="btn-row">
-            <Link href={ROUTES.hire} className="btn btn-lg btn-amber">
-              Hire Workers<span aria-hidden="true">→</span>
+            <Link href={ROUTES.findWork} className="btn btn-lg btn-amber">
+              Register Now<span aria-hidden="true">→</span>
             </Link>
-            <Link href={ROUTES.findWork} className="btn btn-lg btn-white">
-              Find Work<span aria-hidden="true">→</span>
+            <Link href={ROUTES.institutions} className="btn btn-lg btn-white">
+              Partner With Us<span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
       </section>
-
-      <SiteFooter />
-    </>
+    </MarketingPage>
   );
 }
 
-function SiteFooter() {
-  return (
-    <footer className="footer">
-      <div className="wrap stack" style={{ gap: 48 }}>
-        <div className="footer-grid">
-          <div className="stack" style={{ gap: 16 }}>
-            <Logo size={30} color="#6F80F7" accent="#C3CAFF" textColor="#F5F3EE" />
-            <div style={{ fontSize: 15, lineHeight: 1.55 }}>
-              Verified work. Verified people.
-              <br />
-              No middlemen.
-            </div>
-          </div>
-          <div className="footer-col">
-            {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href.startsWith("#") ? `/${l.href}` : l.href}>{l.label}</Link>
-            ))}
-          </div>
-          <div className="footer-col">
-            <a href="#">Worker Terms</a>
-            <a href="#">Employer Terms</a>
-            <a href="#">Privacy Policy</a>
-          </div>
-          <div className="footer-col">
-            <span>Ahmedabad • Vadodara • Gujarat</span>
-            <span>[phone number]</span>
-            <span>[email address]</span>
-          </div>
-        </div>
-        <div className="footer-base">© 2026 BlueCollar. A hiring platform, not an employer or staffing agency.</div>
-      </div>
-    </footer>
-  );
-}

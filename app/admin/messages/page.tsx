@@ -16,7 +16,7 @@ export default async function ContactMessagesPage() {
   return (
     <div className="stack" style={{ gap: 24 }}>
       <div className="stack" style={{ gap: 8 }}>
-        <div className="eyebrow">CONTACT FORM</div>
+        <div className="eyebrow">CONTACT FORM &amp; ENQUIRIES</div>
         <h1 className="form-h1" style={{ fontSize: "clamp(28px,5vw,40px)" }}>
           Messages
         </h1>
@@ -39,7 +39,7 @@ export default async function ContactMessagesPage() {
                     · <a href={`tel:${m.phone}`}>{m.phone}</a>
                   </>
                 )}
-                {m.sender_type && <> · {m.sender_type}</>}
+                {m.sender_type && <> · <span className="pill pill-muted">{m.sender_type}</span></>}
               </div>
             </div>
             <span className="admin-meta">

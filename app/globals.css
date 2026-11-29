@@ -320,7 +320,11 @@ html.js .is-drawn [data-draw] {
 }
 .nav-links {
   display: flex;
-  gap: 26px;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 15px;
   font-weight: 500;
 }
@@ -328,19 +332,17 @@ html.js .is-drawn [data-draw] {
   color: var(--ink-2);
   text-decoration: none;
 }
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-current {
   color: var(--cobalt);
 }
 .nav-actions {
   margin-left: auto;
   display: flex;
+  align-items: center;
   gap: 10px;
 }
-@media (max-width: 1020px) {
-  .nav-links {
-    display: none;
-  }
-}
+/* Dropdowns, mobile menu: see site.css */
 
 /* ───────────── Hero ───────────── */
 .hero {
@@ -1058,7 +1060,7 @@ html.js .is-drawn [data-draw] {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 40px;
 }
 .footer-col {
