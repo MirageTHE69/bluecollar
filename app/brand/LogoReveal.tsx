@@ -45,7 +45,7 @@ export default function LogoReveal() {
                 color: "var(--ground)",
               }}
             >
-              BlueCollar
+              Bluecoller
             </div>
           </div>
         </div>

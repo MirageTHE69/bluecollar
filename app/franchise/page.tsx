@@ -5,7 +5,7 @@ import { FRANCHISE_FORMATS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Franchise & Skill Centres",
-  description: "Build a skill development centre and become a BlueCollar franchise partner. Three centre formats for different investment levels.",
+  description: "Build a skill development centre and become a Bluecoller franchise partner. Three centre formats for different investment levels.",
 };
 
 export default function FranchisePage() {
@@ -14,10 +14,10 @@ export default function FranchisePage() {
       <PageHero
         eyebrow="FRANCHISE PARTNERSHIP"
         title="Build a skill development centre."
-        accent="Become a BlueCollar franchise partner."
+        accent="Become a Bluecoller franchise partner."
         lede={
           <p>
-            Join BlueCollar&apos;s growing network of workforce development centres and help prepare India&apos;s next
+            Join Bluecoller&apos;s growing network of workforce development centres and help prepare India&apos;s next
             generation of skilled workers. Choose a centre format based on your investment capacity, location and local
             industry demand.
           </p>
@@ -69,8 +69,8 @@ export default function FranchisePage() {
               items={[
                 "Industry-oriented courses and training standards",
                 "Practical assessment methodology",
-                "Connection to employers hiring through BlueCollar",
-                "Listing on the BlueCollar platform for enrolment",
+                "Connection to employers hiring through Bluecoller",
+                "Listing on the Bluecoller platform for enrolment",
                 "Centre, batch and performance tracking",
               ]}
             />

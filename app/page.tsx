@@ -43,9 +43,9 @@ export default function LandingPage() {
               Learn Skills. Find Jobs. Build Careers. Hire Verified Talent.
             </p>
             <p data-reveal="up" style={delay(420)} className="hero-lede">
-              BlueCollar brings workers, employers, training institutions and industry partners together on one
+              Bluecoller brings workers, employers, training institutions and industry partners together on one
               platform. Whether you&apos;re looking for a job, searching for skilled workers, upgrading your skills or
-              building a training centre, BlueCollar helps you move forward.
+              building a training centre, Bluecoller helps you move forward.
             </p>
             <div data-reveal="up" style={delay(520)} className="btn-row">
               <Link href={ROUTES.findWork} className="btn btn-lg btn-primary">
@@ -106,7 +106,7 @@ export default function LandingPage() {
       </header>
 
       {/* ───── Six pillars ───── */}
-      <section className="trust" aria-label="What BlueCollar does">
+      <section className="trust" aria-label="What Bluecoller does">
         <div className="wrap pillar-grid">
           {PILLARS.map((p, i) => (
             <Link key={p.n} href={p.href} className="pillar" data-reveal="up" style={delay(i * 60)}>
@@ -394,10 +394,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ───── 7 · Why BlueCollar ───── */}
+      {/* ───── 7 · Why Bluecoller ───── */}
       <section className="band section">
         <div className="wrap stack" style={{ gap: 48 }}>
-          <SectionHead eyebrow="WHY BLUECOLLAR" title="Built on verification, transparency and skills." />
+          <SectionHead eyebrow="WHY BLUECOLLER" title="Built on verification, transparency and skills." />
           <div className="why-grid">
             {WHY.map((w, i) => (
               <div key={w.t} className="why-item" data-reveal="up" style={delay((i % 4) * 60)}>
@@ -425,7 +425,7 @@ export default function LandingPage() {
           <polygon points="33,38 50,13 58,20 33,53" fill="#FFFFFF" />
         </svg>
         <div className="wrap stack" style={{ position: "relative", gap: 24 }}>
-          <div className="eyebrow cta-eyebrow">JOIN THE BLUECOLLAR NETWORK</div>
+          <div className="eyebrow cta-eyebrow">JOIN THE BLUECOLLER NETWORK</div>
           <h2 data-reveal="up">Be part of India&apos;s changing workforce ecosystem.</h2>
           <p data-reveal="up" className="cta-lede">
             Workers, employers, training institutions, recruitment partners and franchise entrepreneurs are invited to

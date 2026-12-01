@@ -9,8 +9,8 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 
 export const metadata: Metadata = {
   title: {
-    default: "BlueCollar — From learning a skill to finding a job",
-    template: "%s · BlueCollar",
+    default: "Bluecoller — From learning a skill to finding a job",
+    template: "%s · Bluecoller",
   },
   description:
     "India's blue-collar workforce platform. Learn skills, find jobs, get verified and hire verified talent. Workers, employers, training institutes and franchise partners on one platform.",

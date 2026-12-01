@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { ROUTES } from "@/lib/landing-data";
+import { COMPANY } from "@/lib/legal";
 
 const COLUMNS = [
   {
@@ -34,12 +35,15 @@ const COLUMNS = [
   {
     h: "Company",
     links: [
-      { l: "About BlueCollar", href: ROUTES.about },
+      { l: "About Bluecoller", href: ROUTES.about },
       { l: "Trust & verification", href: ROUTES.verification },
       { l: "Contact", href: ROUTES.contact },
-      { l: "Worker Terms", href: "#" },
-      { l: "Employer Terms", href: "#" },
-      { l: "Privacy Policy", href: "#" },
+      { l: "Terms & Conditions", href: "/legal/terms" },
+      { l: "Privacy Policy", href: "/legal/privacy" },
+      { l: "Refund Policy", href: "/legal/refunds" },
+      { l: "Grievance Redressal", href: "/legal/grievance" },
+      { l: "Cookie Policy", href: "/legal/cookies" },
+      { l: "Operational Policies", href: "/legal/policies" },
     ],
   },
 ];
@@ -57,9 +61,11 @@ export default function SiteFooter() {
               Learn · Get Skilled · Get Verified · Get Hired.
             </div>
             <div style={{ fontSize: 14, lineHeight: 1.7 }}>
-              Ahmedabad • Vadodara • Gujarat
+              {COMPANY.address}
               <br />
-              [phone number] · [email address]
+              <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> · <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              <br />
+              Grievances: <a href={`mailto:${COMPANY.grievance}`}>{COMPANY.grievance}</a>
             </div>
           </div>
           {COLUMNS.map((c) => (
@@ -74,8 +80,7 @@ export default function SiteFooter() {
           ))}
         </div>
         <div className="footer-base">
-          © 2026 BlueCollar. A hiring and skills platform. In direct hiring, BlueCollar is not the employer; in contract
-          staffing, the contractor named in the agreement is.
+          © 2026 Bluecoller, operated by Cirrus Trade Global. Free for workers: we never charge a fee for registration, applications, interviews or placement.
         </div>
       </div>
     </footer>

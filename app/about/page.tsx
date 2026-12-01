@@ -6,14 +6,14 @@ import { ENGINES, ROADMAP } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "BlueCollar is building India's blue-collar workforce ecosystem: jobs, skills, verification and partnerships on one platform.",
+  description: "Bluecoller is building India's blue-collar workforce ecosystem: jobs, skills, verification and partnerships on one platform.",
 };
 
 export default function AboutPage() {
   return (
     <MarketingPage>
       <PageHero
-        eyebrow="ABOUT BLUECOLLAR"
+        eyebrow="ABOUT BLUECOLLER"
         title="India's workforce."
         accent="India's future."
         lede={
@@ -100,7 +100,7 @@ export default function AboutPage() {
           <div className="stack" style={{ gap: 12 }}>
             <div className="cmp-grid cmp-labels">
               <span>TRADITIONAL AGENCY</span>
-              <span>BLUECOLLAR</span>
+              <span>BLUECOLLER</span>
             </div>
             {COMPARE.map((r) => (
               <div key={r.k} className="cmp-grid">
@@ -116,9 +116,11 @@ export default function AboutPage() {
             ))}
           </div>
           <p data-reveal="up" className="disclaimer">
-            In direct hiring, BlueCollar connects workers and employers; it is not the employer. The job, wages and
+            In direct hiring, Bluecoller connects workers and employers; it is not the employer. The job, wages and
             working terms are agreed between the two of you. In contract staffing, the contractor named in the agreement
-            is the employer. Personal data is handled in line with India&apos;s Digital Personal Data Protection Act, 2023.
+            is the employer. Workers are never charged to register, apply, interview or be placed. See our{" "}
+            <Link href="/legal/terms">Terms</Link>, <Link href="/legal/privacy">Privacy Policy</Link> and{" "}
+            <Link href="/legal/policies">Operational Policies</Link>.
           </p>
         </div>
       </section>
@@ -181,7 +183,7 @@ export default function AboutPage() {
           />
           <div className="stack" style={{ gap: 16 }} data-reveal="up">
             <p className="body-lg">
-              Over time, BlueCollar will show which occupations and skills are in demand by state and district, which
+              Over time, Bluecoller will show which occupations and skills are in demand by state and district, which
               industries are hiring, indicative wage ranges from collected data, and where skills are in short supply.
             </p>
             <p className="body-lg">
@@ -213,7 +215,7 @@ export default function AboutPage() {
               <div className="founder-avatar" />
               <div>
                 <div style={{ fontWeight: 600 }}>[Founder name]</div>
-                <div style={{ fontSize: 14, color: "var(--muted)" }}>Founder, BlueCollar · Vadodara</div>
+                <div style={{ fontSize: 14, color: "var(--muted)" }}>Founder, Bluecoller · Vadodara</div>
               </div>
             </div>
           </div>

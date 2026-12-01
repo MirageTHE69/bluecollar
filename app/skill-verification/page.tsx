@@ -6,7 +6,7 @@ import { PASSPORT_RECORD, VERIFICATION_LABELS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Skill Verification & Skill Passport",
-  description: "How BlueCollar verifies workers: separate, evidence-based checks for identity, qualification, experience, skill and references.",
+  description: "How Bluecoller verifies workers: separate, evidence-based checks for identity, qualification, experience, skill and references.",
 };
 
 export default function SkillVerificationPage() {
@@ -88,7 +88,7 @@ export default function SkillVerificationPage() {
         <div className="wrap two-col">
           <div className="stack" style={{ gap: 24 }}>
             <SectionHead
-              eyebrow="THE BLUECOLLAR SKILL PASSPORT"
+              eyebrow="THE BLUECOLLER SKILL PASSPORT"
               title="A competency record that travels with the worker."
               lede="The Skill Passport brings identity, education, assessed skills, certificates and consented work history into one record the worker owns and can share with employers."
             />

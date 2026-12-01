@@ -19,7 +19,7 @@ export default function SkillDevelopmentPage() {
         accent="Training that connects to industry."
         lede={
           <p>
-            BlueCollar brings practical, technology-oriented training closer to workers through its own and
+            Bluecoller brings practical, technology-oriented training closer to workers through its own and
             partner-operated skill development centres, built around the roles employers are hiring for.
           </p>
         }
@@ -98,10 +98,10 @@ export default function SkillDevelopmentPage() {
         <div className="wrap emp-panel">
           <div className="stack" style={{ gap: 20 }}>
             <div className="eyebrow">TRAINING INSTITUTE PARTNERSHIPS</div>
-            <h2 className="h2">Bring your institute into the BlueCollar network.</h2>
+            <h2 className="h2">Bring your institute into the Bluecoller network.</h2>
             <p className="body-lg">
               ITIs, polytechnics, vocational training institutes, private academies and colleges can partner with
-              BlueCollar and connect their students to employers.
+              Bluecoller and connect their students to employers.
             </p>
             <div className="btn-row" style={{ paddingTop: 8 }}>
               <Link href={ROUTES.institutions} className="btn btn-lg btn-primary">
@@ -122,7 +122,7 @@ export default function SkillDevelopmentPage() {
           <SectionHead
             eyebrow="REGISTER INTEREST"
             title="Tell us what you want to learn."
-            lede="We'll contact you when a batch opens near you, with the fee, duration and centre location."
+            lede="We'll contact you when a batch opens near you, with the fee, provider, duration and centre location. Fees and refund terms are always shown before you pay. Completing a course does not guarantee a job, and a Bluecoller certificate is not a government-recognised qualification unless the course page says so."
           />
           <div className="form-card" data-reveal="up">
             <EnquiryForm kind="training" />

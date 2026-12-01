@@ -10,7 +10,7 @@ export default async function EmployerRegistrationPage() {
   return (
     <>
       <nav className="page-nav" style={{ maxWidth: 820 }}>
-        <Link href={ROUTES.home} aria-label="BlueCollar home" className="logo-link">
+        <Link href={ROUTES.home} aria-label="Bluecoller home" className="logo-link">
           <Logo size={28} />
         </Link>
         <Link href={ROUTES.findWork} className="page-nav-link">

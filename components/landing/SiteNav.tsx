@@ -59,7 +59,7 @@ export default function SiteNav() {
   return (
     <nav ref={navRef} className={`site-nav${scrolled || mobile ? " is-scrolled" : ""}`} aria-label="Main">
       <div className="site-nav-inner">
-        <Link href={ROUTES.home} aria-label="BlueCollar home" className="logo-link" onClick={close}>
+        <Link href={ROUTES.home} aria-label="Bluecoller home" className="logo-link" onClick={close}>
           <Logo size={30} />
         </Link>
 

@@ -20,7 +20,7 @@ export default function WorkforceRfqPage() {
         lede={
           <p>
             Publish your workforce requirement and receive proposals from verified recruitment partners, manpower
-            contractors and service providers. From 10 workers to large-scale deployment, BlueCollar helps organise
+            contractors and service providers. From 10 workers to large-scale deployment, Bluecoller helps organise
             your requirement.
           </p>
         }

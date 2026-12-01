@@ -8,7 +8,7 @@ type LogoProps = {
   layout?: "row" | "stack";
 };
 
-/** The BlueCollar mark: two collar folds that form a checkmark, plus the wordmark. */
+/** The Bluecoller mark: two collar folds that form a checkmark, plus the wordmark. */
 export default function Logo({
   size = 40,
   color = "#2A3FD1",
@@ -29,7 +29,7 @@ export default function Logo({
         lineHeight: 1,
       }}
     >
-      <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="BlueCollar mark" style={{ display: "block", flexShrink: 0 }}>
+      <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Bluecoller mark" style={{ display: "block", flexShrink: 0 }}>
         <polygon points="8,33 16,25 29,38 29,53" fill={color} />
         <polygon points="33,38 50,13 58,20 33,53" fill={mono ? color : accent} />
       </svg>
@@ -43,7 +43,7 @@ export default function Logo({
             color: textColor,
           }}
         >
-          BlueCollar
+          Bluecoller
         </span>
       )}
     </div>

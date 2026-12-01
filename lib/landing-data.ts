@@ -60,7 +60,7 @@ export const NAV: NavItem[] = [
   {
     label: "Partners",
     items: [
-      { label: "Franchise opportunity", desc: "Open a BlueCollar skill centre", href: ROUTES.franchise },
+      { label: "Franchise opportunity", desc: "Open a Bluecoller skill centre", href: ROUTES.franchise },
       { label: "Colleges & ITIs", desc: "Placements and internships", href: ROUTES.institutions },
       { label: "Training institutes", desc: "Courses and assessments", href: `${ROUTES.institutions}#training` },
       { label: "Employers & CSR partners", desc: "Sponsored skill programmes", href: `${ROUTES.institutions}#partners` },
@@ -69,7 +69,7 @@ export const NAV: NavItem[] = [
   {
     label: "About",
     items: [
-      { label: "About BlueCollar", desc: "Mission and business model", href: ROUTES.about },
+      { label: "About Bluecoller", desc: "Mission and business model", href: ROUTES.about },
       { label: "Trust & verification", desc: "What each check means", href: ROUTES.verification },
       { label: "Contact", desc: "Support and business enquiries", href: ROUTES.contact },
     ],
@@ -125,7 +125,7 @@ export const AUDIENCES = [
   },
   {
     t: "For Franchise Partners",
-    d: "Establish a BlueCollar skill centre and take part in India's growing workforce development ecosystem.",
+    d: "Establish a Bluecoller skill centre and take part in India's growing workforce development ecosystem.",
     cta: "Explore the franchise",
     href: ROUTES.franchise,
     icon: "M3.5 10.5L12 4l8.5 6.5 M5.5 9v11h13V9 M10 20v-5.5h4V20",
@@ -220,7 +220,7 @@ export const COMPARE = [
   { k: "Contract", old: "Long lock-in and minimum volumes.", neu: "Pay only when you hire. No lock-in." },
 ];
 
-/** How BlueCollar earns. Workers never pay to apply for a job. */
+/** How Bluecoller earns. Workers never pay to apply for a job. */
 export const REVENUE_MODEL = [
   ["Job seekers", "Free registration and job applications"],
   ["Employers", "Published one-time per-hire fee"],
@@ -236,7 +236,7 @@ export const REVENUE_MODEL = [
 export const FAQS = [
   {
     q: "How is this different from a staffing agency?",
-    a: "An agency places workers on its own payroll or adds a margin to their wage, and you don't see who is coming or what the margin is. BlueCollar shows you verified profiles before you commit, you hire directly, and you pay a published one-time fee per hire. There's no lock-in contract.",
+    a: "An agency places workers on its own payroll or adds a margin to their wage, and you don't see who is coming or what the margin is. Bluecoller shows you verified profiles before you commit, you hire directly, and you pay a published one-time fee per hire. There's no lock-in contract.",
   },
   {
     q: "Do workers pay anything?",

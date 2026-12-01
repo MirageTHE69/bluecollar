@@ -88,7 +88,7 @@ export const ENQUIRY_FORMS = {
   },
   institution: {
     senderType: "Institution",
-    submit: "Partner with BlueCollar",
+    submit: "Partner with Bluecoller",
     done: "Thank you. We'll be in touch to understand your students, courses and placement needs.",
     fields: [
       ...contact("Institution name"),

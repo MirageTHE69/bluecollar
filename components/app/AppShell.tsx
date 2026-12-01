@@ -27,7 +27,7 @@ export default function AppShell({
     <div className="app-shell">
       <aside className="side">
         <div className="side-top">
-          <Link href={home} aria-label="BlueCollar home" className="logo-link">
+          <Link href={home} aria-label="Bluecoller home" className="logo-link">
             <Logo size={26} color="#6F80F7" accent="#C3CAFF" textColor="#F5F3EE" />
           </Link>
           <span className="side-area">{area}</span>

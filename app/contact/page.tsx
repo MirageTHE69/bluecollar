@@ -2,22 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { ROUTES } from "@/lib/landing-data";
+import { COMPANY } from "@/lib/legal";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = { title: "Contact" };
 
 const DETAILS = [
-  { k: "PHONE / WHATSAPP", v: "[+91 phone number]", big: true },
-  { k: "EMAIL", v: "[hello@domain]", big: true },
-  { k: "OFFICE", v: <>[Street address]<br />Vadodara, Gujarat</> },
-  { k: "HOURS", v: "[Mon–Sat, 9:30–18:30]" },
+  { k: "PHONE / WHATSAPP", v: <a href={COMPANY.phoneHref} style={{ color: "inherit" }}>{COMPANY.phone}</a>, big: true },
+  { k: "EMAIL", v: <a href={`mailto:${COMPANY.email}`} style={{ color: "inherit" }}>{COMPANY.email}</a>, big: true },
+  { k: "GRIEVANCE OFFICER", v: <a href={`mailto:${COMPANY.grievance}`} style={{ color: "inherit" }}>{COMPANY.grievance}</a> },
+  { k: "OFFICE", v: <>337, 3rd Floor, Infinity Arcade<br />Pratap Nagar, Vadodara, Gujarat – 390 004</> },
 ];
 
 export default function ContactPage() {
   return (
     <div className="contact">
       <nav className="page-nav" style={{ maxWidth: 1240, padding: "14px var(--pad-x)" }}>
-        <Link href={ROUTES.home} aria-label="BlueCollar home" className="logo-link">
+        <Link href={ROUTES.home} aria-label="Bluecoller home" className="logo-link">
           <Logo size={30} />
         </Link>
         <Link href={ROUTES.home} className="page-nav-link" style={{ color: "var(--ink)" }}>

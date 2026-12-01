@@ -21,7 +21,7 @@ export default async function LoginPage() {
   return (
     <div className="seeker" lang={locale}>
       <nav className="page-nav" style={{ maxWidth: 520 }}>
-        <Link href={ROUTES.home} aria-label="BlueCollar home" className="logo-link">
+        <Link href={ROUTES.home} aria-label="Bluecoller home" className="logo-link">
           <Logo size={28} />
         </Link>
       </nav>

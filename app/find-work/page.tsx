@@ -18,7 +18,7 @@ export default async function JobSeekerRegistrationPage() {
   return (
     <div className="seeker" lang={locale}>
       <nav className="page-nav" style={{ maxWidth: 720 }}>
-        <Link href={ROUTES.home} aria-label="BlueCollar home" className="logo-link">
+        <Link href={ROUTES.home} aria-label="Bluecoller home" className="logo-link">
           <Logo size={28} />
         </Link>
         <Link href={ROUTES.hire} className="page-nav-link">

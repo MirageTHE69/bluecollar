@@ -18,7 +18,7 @@ export default function InstitutionsPage() {
         lede={
           <p>
             ITIs, polytechnics, engineering and food technology colleges, vocational institutes and private academies
-            use BlueCollar to place students, run internships and add industry-oriented courses.
+            use Bluecoller to place students, run internships and add industry-oriented courses.
           </p>
         }
       >
@@ -49,9 +49,9 @@ export default function InstitutionsPage() {
         <div className="wrap emp-panel">
           <div className="stack" style={{ gap: 20 }}>
             <div className="eyebrow">TRAINING INSTITUTE PARTNERSHIP</div>
-            <h2 className="h2">Bring your institute into the BlueCollar network.</h2>
+            <h2 className="h2">Bring your institute into the Bluecoller network.</h2>
             <p className="body-lg">
-              Partner institutes give BlueCollar reach where we don&apos;t have our own centres, and give their students
+              Partner institutes give Bluecoller reach where we don&apos;t have our own centres, and give their students
               a direct line to employers.
             </p>
           </div>
