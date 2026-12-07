@@ -389,7 +389,7 @@ export default function LandingPage() {
           <SectionHead
             eyebrow="PRICING"
             title="Free for workers. Simple plans for employers."
-            lede="Your first job posting is free. Introductory launch prices, plus GST. Prefer no plan? Pay only per confirmed hire."
+            lede="Your first job posting is free. Introductory launch prices. Prefer no plan? Pay only per confirmed hire."
           />
           <div className="plan-grid">
             {EMPLOYER_PLANS.map((p, i) => (
@@ -398,6 +398,7 @@ export default function LandingPage() {
                 <div className="plan-t">{p.t}</div>
                 <div className="plan-price">{p.price}</div>
                 <div className="plan-per">{p.per}</div>
+                {p.gst && <div className="plan-gst">{p.gst}</div>}
                 <div className="plan-for">{p.for}</div>
               </div>
             ))}

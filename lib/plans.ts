@@ -2,7 +2,7 @@
  * Public employer plans, as listed on /pricing. These are introductory launch prices for the
  * marketing site only; billing in the app (lib/pricing.ts) still uses the per-hire fee.
  */
-export type Plan = { t: string; price: string; per: string; for: string; items: string[]; popular?: boolean };
+export type Plan = { t: string; price: string; per: string; gst?: string; for: string; items: string[]; popular?: boolean };
 
 export const EMPLOYER_PLANS: Plan[] = [
   {
@@ -14,23 +14,26 @@ export const EMPLOYER_PLANS: Plan[] = [
   },
   {
     t: "Starter",
-    price: "₹999",
-    per: "per 3 months",
+    price: "₹900",
+    per: "per 3 months + GST",
+    gst: "₹1,062 incl. GST",
     for: "Shops, small contractors and single sites",
     items: ["Active job postings", "Contact unlock credits", "Basic candidate filters", "Email & WhatsApp support"],
   },
   {
     t: "Growth",
-    price: "₹2,999",
-    per: "per 3 months",
+    price: "₹3,000",
+    per: "per 3 months + GST",
+    gst: "₹3,540 incl. GST",
     for: "Growing businesses hiring every month",
     items: ["More postings and credits", "Advanced filters: skill, distance, availability", "Verified-only search", "Priority listing"],
     popular: true,
   },
   {
     t: "Business",
-    price: "₹7,999",
-    per: "per year",
+    price: "₹6,902",
+    per: "per year + GST",
+    gst: "₹8,144 incl. GST",
     for: "Factories, warehouses and multi-site teams",
     items: ["High posting limits", "Bulk contact credits", "Multiple team logins", "Dedicated support"],
   },
@@ -58,7 +61,7 @@ export const PAY_PER_HIRE: [string, string][] = [
 ];
 
 export const PARTNER_PLANS = [
-  { t: "Staffing Pro", price: "For agencies", d: "Manage candidates, respond to RFQs and supply workers to verified employers." },
+  { t: "Staffing Pro", price: "₹3,422 / month or ₹24,999 / year", d: "Manage candidates, respond to RFQs and supply workers to verified employers." },
   { t: "Contractor Workforce Management", price: "₹5,900 / month", d: "Digitise your crew: attendance, deployment and worker records in one place." },
   { t: "Training Provider", price: "₹5,900 / year", d: "List courses, run assessments and connect trained candidates to employers." },
 ];

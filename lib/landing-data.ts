@@ -36,7 +36,7 @@ export const NAV: NavItem[] = [
       { label: "Post a requirement", desc: "Hire one or a few workers", href: ROUTES.hire },
       { label: "Bulk hiring", desc: "10 to 500+ workers via RFQ", href: ROUTES.rfq },
       { label: "Employer services", desc: "Individual, bulk, skilled, training", href: `${ROUTES.about}#employers` },
-      { label: "Pricing", desc: "Plans from ₹999, first job free", href: ROUTES.pricing },
+      { label: "Pricing", desc: "Plans from ₹900 + GST, first job free", href: ROUTES.pricing },
     ],
   },
   {
@@ -213,7 +213,7 @@ export const COMPARE = [
 /** How Bluecoller earns. Workers never pay to apply for a job. */
 export const REVENUE_MODEL = [
   ["Job seekers", "Free registration and job applications"],
-  ["Employers", "Free first job posting, plans from ₹999, or pay per hire"],
+  ["Employers", "Free first job posting, plans from ₹900 + GST, or pay per hire"],
   ["Employers, credits", "Contact unlocks and job boosts"],
   ["Employers, bulk hiring", "RFQ or managed recruitment fee"],
   ["Recruitment partners & contractors", "Staffing Pro and Contractor Workforce Management plans"],
@@ -255,7 +255,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost employers?",
-    a: "Your first job posting is free. After that, choose a plan (Starter ₹999 or Growth ₹2,999 per 3 months, Business ₹7,999 per year, plus GST) or pay a one-time fee per confirmed hire. Enterprise and bulk RFQ requirements are quoted separately. See the pricing page for details.",
+    a: "Your first job posting is free. After that, choose a plan (Starter ₹900 or Growth ₹3,000 per 3 months, Business ₹6,902 per year, plus GST; ₹1,062, ₹3,540 and ₹8,144 including GST) or pay a one-time fee per confirmed hire. Enterprise and bulk RFQ requirements are quoted separately. See the pricing page for details.",
   },
 ];
 

@@ -1188,3 +1188,4 @@ header[id] {
 .dark .tick { color: #e6e8f5; }
 .dark .tick span { color: var(--amber); }
 .label-card .status { align-self: flex-start; }
+.plan-gst { font: 500 12px/1.4 var(--mono); color: var(--muted); }

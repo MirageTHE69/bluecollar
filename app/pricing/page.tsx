@@ -6,7 +6,7 @@ import { CREDITS, EMPLOYER_PLANS, PARTNER_PLANS, PAY_PER_HIRE, VERIFICATION_FEES
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Bluecoller is free for workers. Simple employer plans from ₹999, pay-per-hire options and Bluecoller Verified checks.",
+  description: "Bluecoller is free for workers. Simple employer plans from ₹900 + GST, pay-per-hire options and Bluecoller Verified checks.",
 };
 
 function Table({ head, tag, rows }: { head: string; tag?: string; rows: [string, string][] }) {
@@ -73,7 +73,7 @@ export default function PricingPage() {
           <SectionHead
             eyebrow="EMPLOYER PLANS"
             title="Start free. Upgrade when you hire more."
-            lede="Introductory launch prices. All prices exclude GST."
+            lede="Introductory launch prices. Prices are shown before GST, with the amount including GST below."
           />
           <div className="plan-grid">
             {EMPLOYER_PLANS.map((p, i) => (
@@ -82,6 +82,7 @@ export default function PricingPage() {
                 <div className="plan-t">{p.t}</div>
                 <div className="plan-price">{p.price}</div>
                 <div className="plan-per">{p.per}</div>
+                {p.gst && <div className="plan-gst">{p.gst}</div>}
                 <div className="plan-for">{p.for}</div>
                 <ul className="plan-items">
                   {p.items.map((it) => (
