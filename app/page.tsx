@@ -7,15 +7,15 @@ import {
   CURRENT_COVERAGE,
   EMPLOYER_CAN,
   FUTURE_COURSES,
+  JOIN_WAYS,
   PASSPORT_CHECKS,
   PILLARS,
   PIPELINE,
-  PRICES,
   ROUTES,
   TRACKS,
   WHY,
-  inr,
 } from "@/lib/landing-data";
+import { EMPLOYER_PLANS } from "@/lib/plans";
 
 export default function LandingPage() {
   return (
@@ -32,7 +32,7 @@ export default function LandingPage() {
           <div className="hero-copy">
             <div data-reveal="up" className="eyebrow hero-kicker">
               <span className="dot" />
-              INDIA&apos;S WORKFORCE DEVELOPMENT PLATFORM
+              INDIA&apos;S DIGITAL WORKFORCE PASSPORT &amp; HIRING NETWORK
             </div>
             <h1>
               <span data-reveal="up" style={delay(80)}>Connecting India&apos;s</span>
@@ -49,12 +49,15 @@ export default function LandingPage() {
             </p>
             <div data-reveal="up" style={delay(520)} className="btn-row">
               <Link href={ROUTES.findWork} className="btn btn-lg btn-primary">
-                Find Jobs<span aria-hidden="true">→</span>
+                Create my work profile<span aria-hidden="true">→</span>
               </Link>
               <Link href={ROUTES.hire} className="btn btn-lg btn-ink">
-                Hire Workers<span aria-hidden="true">→</span>
+                Tell us who you need<span aria-hidden="true">→</span>
               </Link>
             </div>
+            <p data-reveal="up" style={delay(560)} className="hero-free">
+              Register free. No CV needed. Your first job posting is free.
+            </p>
             <div data-reveal="up" style={delay(600)} className="hero-links">
               <Link href={ROUTES.skills}>Learn Skills →</Link>
               <Link href={ROUTES.franchise}>Become a Partner →</Link>
@@ -67,12 +70,13 @@ export default function LandingPage() {
 
           <div data-reveal="up" data-draw-group="1" style={delay(600)} className="profile-card">
             <div className="row-between">
-              <span className="mono-label">SAMPLE SKILL PASSPORT</span>
-              <span className="pill-approved">Profile live</span>
+              <span className="mono-label">SAMPLE WORKFORCE PASSPORT</span>
+              <span className="pill-approved">Available now</span>
             </div>
             <div className="stack" style={{ gap: 4 }}>
-              <div className="profile-title">Industrial Electrician</div>
-              <div className="profile-sub">ITI Electrician · 3 years · Vadodara</div>
+              <span className="mono-label">BC-IND-GJ-AHM-000124</span>
+              <div className="profile-title">Welder</div>
+              <div className="profile-sub">8 years · Ahmedabad · Available immediately</div>
             </div>
             <div className="check-list">
               {PASSPORT_CHECKS.map((c) => (
@@ -330,7 +334,7 @@ export default function LandingPage() {
               <h2 className="h2">&ldquo;Verified&rdquo; means specific checks. Employers see which ones passed.</h2>
             </div>
             <Link href={ROUTES.verification} className="track-cta on-dark-link">
-              The Skill Passport →
+              The Workforce Passport →
             </Link>
           </div>
           <div data-draw-group="1" className="pipeline">
@@ -354,42 +358,57 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ───── Pricing ───── */}
-      <section id="pricing" className="section">
-        <div className="wrap two-col">
-          <div data-reveal="up" className="stack" style={{ gap: 20 }}>
-            <div className="eyebrow">PRICING</div>
-            <h2 className="h2">Our fee, published. Paid once, per hire.</h2>
-            <p className="body-lg">
-              Agencies usually add a margin to the worker&apos;s monthly wage, and you never see it. We charge a one-time
-              fee per confirmed hire, by category. The exact amount is shown on screen before you confirm.
-            </p>
-            <Ticks
-              items={[
-                "Free for workers: registration and applications cost nothing",
-                "No fee to post a requirement or view verified profiles",
-                "No monthly margin on the worker's wage",
-                "Bulk requirements are quoted separately through RFQs",
-              ]}
-            />
-          </div>
-          <div data-reveal="up" style={delay(120)} className="price-table">
-            <div className="price-head">
-              <span>Per-hire fee by category</span>
-              <span className="tag-draft">PLACEHOLDER FIGURES</span>
-            </div>
-            {PRICES.map(([t, lo, hi]) => (
-              <div key={t} className="price-row">
-                <span className="price-role">{t}</span>
-                <span className="price-amt">
-                  ₹<span data-count={lo}>{inr(lo)}</span>–<span data-count={hi}>{inr(hi)}</span>
-                </span>
+      {/* ───── Ways to join ───── */}
+      <section id="join" className="band section">
+        <div className="wrap stack" style={{ gap: 48 }}>
+          <SectionHead
+            eyebrow="FOR WORKERS"
+            title="Your free work profile, in 60 seconds."
+            lede="No CV, no fee. Tell us what work you do and where, and employers can find you."
+          />
+          <div className="join-grid">
+            {JOIN_WAYS.map((w, i) => (
+              <div key={w.t} className="label-card" data-reveal="up" style={delay((i % 3) * 70)}>
+                <StatusTag status={w.status} />
+                <div className="item-title">{w.t}</div>
+                <div className="item-desc">{w.d}</div>
               </div>
             ))}
-            <div className="price-note">
-              One-time, per confirmed hire, excluding GST. Final fee depends on role seniority and is shown before you
-              confirm.
-            </div>
+          </div>
+          <div data-reveal="up">
+            <Link href={ROUTES.findWork} className="btn btn-lg btn-primary">
+              Create my work profile<span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── Pricing ───── */}
+      <section id="pricing" className="section">
+        <div className="wrap stack" style={{ gap: 48 }}>
+          <SectionHead
+            eyebrow="PRICING"
+            title="Free for workers. Simple plans for employers."
+            lede="Your first job posting is free. Introductory launch prices, plus GST. Prefer no plan? Pay only per confirmed hire."
+          />
+          <div className="plan-grid">
+            {EMPLOYER_PLANS.map((p, i) => (
+              <div key={p.t} className={`plan-card${p.popular ? " is-popular" : ""}`} data-reveal="up" style={delay(i * 60)}>
+                {p.popular && <span className="plan-badge">Most popular</span>}
+                <div className="plan-t">{p.t}</div>
+                <div className="plan-price">{p.price}</div>
+                <div className="plan-per">{p.per}</div>
+                <div className="plan-for">{p.for}</div>
+              </div>
+            ))}
+          </div>
+          <div data-reveal="up" className="btn-row">
+            <Link href={ROUTES.pricing} className="btn btn-lg btn-primary">
+              See full pricing<span aria-hidden="true">→</span>
+            </Link>
+            <Link href={ROUTES.hire} className="btn btn-lg btn-outline">
+              Post your first job free
+            </Link>
           </div>
         </div>
       </section>

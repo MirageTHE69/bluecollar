@@ -5,8 +5,8 @@ import { PIPELINE, ROUTES } from "@/lib/landing-data";
 import { PASSPORT_RECORD, VERIFICATION_LABELS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Skill Verification & Skill Passport",
-  description: "How Bluecoller verifies workers: separate, evidence-based checks for identity, qualification, experience, skill and references.",
+  title: "Skill Verification & Workforce Passport",
+  description: "How Bluecoller verifies workers: six separate verification levels, from mobile OTP to Bluecoller Certified, on a free Workforce Passport.",
 };
 
 export default function SkillVerificationPage() {
@@ -65,7 +65,7 @@ export default function SkillVerificationPage() {
         <div className="wrap stack" style={{ gap: 48 }}>
           <SectionHead
             eyebrow="SEPARATE VERIFICATION LABELS"
-            title="Five labels. Each one earned on its own."
+            title="Six verification levels. Each one earned on its own."
             lede="We never show an overall “fully verified” status if only identity has been checked."
           />
           <div className="label-grid">
@@ -83,17 +83,17 @@ export default function SkillVerificationPage() {
         </div>
       </section>
 
-      {/* Skill Passport */}
+      {/* Workforce Passport */}
       <section id="passport" className="band section">
         <div className="wrap two-col">
           <div className="stack" style={{ gap: 24 }}>
             <SectionHead
-              eyebrow="THE BLUECOLLER SKILL PASSPORT"
-              title="A competency record that travels with the worker."
-              lede="The Skill Passport brings identity, education, assessed skills, certificates and consented work history into one record the worker owns and can share with employers."
+              eyebrow="THE BLUECOLLER WORKFORCE PASSPORT"
+              title="A digital work identity that travels with the worker."
+              lede="Every worker gets a free Workforce Passport with a unique Worker ID. It brings trade, experience, skills, verification levels and consented work history into one record the worker owns and can share with employers."
             />
             <div data-reveal="up">
-              <span className="status st-upcoming">Rolling out in phases</span>
+              <span className="status st-available">Free for every worker</span>
             </div>
           </div>
           <div className="data-table" data-reveal="up">

@@ -13,7 +13,7 @@ export const ROUTES = {
   franchise: "/franchise",
   institutions: "/institutions",
   about: "/about",
-  pricing: "/#pricing",
+  pricing: "/pricing",
 } as const;
 
 export type NavLink = { label: string; href: string; desc?: string };
@@ -36,7 +36,7 @@ export const NAV: NavItem[] = [
       { label: "Post a requirement", desc: "Hire one or a few workers", href: ROUTES.hire },
       { label: "Bulk hiring", desc: "10 to 500+ workers via RFQ", href: ROUTES.rfq },
       { label: "Employer services", desc: "Individual, bulk, skilled, training", href: `${ROUTES.about}#employers` },
-      { label: "Pricing", desc: "Published per-hire fees", href: ROUTES.pricing },
+      { label: "Pricing", desc: "Plans from ₹999, first job free", href: ROUTES.pricing },
     ],
   },
   {
@@ -81,19 +81,18 @@ export const CURRENT_COVERAGE =
 
 const CHECK = "M8 13.5l3.5 3.5 6.5-7.5";
 
-/** The sample Skill Passport in the hero. Each check stands on its own; there is no overall "fully verified". */
+/** The sample Workforce Passport in the hero. Each check stands on its own; there is no overall "fully verified". */
 export const PASSPORT_CHECKS = [
-  { t: "Identity checked", d: "Government ID matched to name and mobile", done: true, delay: 0 },
-  { t: "Qualification verified", d: "ITI Electrician certificate", done: true, delay: 300 },
-  { t: "Skill assessed", d: "Practical assessment · 82/100", done: true, delay: 600 },
-  { t: "Experience verified", d: "Pending · 3 years declared", done: false, delay: 0 },
-  { t: "Employer reference", d: "Not yet requested", done: false, delay: 0 },
+  { t: "Mobile verified", d: "OTP confirmed on registration", done: true, delay: 0 },
+  { t: "Experience verified", d: "8 years · confirmed with past employers", done: true, delay: 300 },
+  { t: "Skills", d: "ARC/MIG welding, fabrication, cutting", done: true, delay: 600 },
+  { t: "Skill assessment", d: "Pending · practical test booked", done: false, delay: 0 },
 ].map((c) => ({ ...c, path: CHECK }));
 
 /** The six business pillars. */
 export const PILLARS = [
   { n: "01", t: "Jobs & Recruitment", d: "Verified job listings and direct hiring.", href: ROUTES.findWork },
-  { n: "02", t: "Worker Skill Profiles", d: "Mobile-first registration, no CV needed.", href: ROUTES.verification },
+  { n: "02", t: "Workforce Passport", d: "Free work profile in 60 seconds. No CV needed.", href: ROUTES.verification },
   { n: "03", t: "Skill Development", d: "Practical, industry-oriented training.", href: ROUTES.skills },
   { n: "04", t: "Employer Services", d: "Individual, bulk and skilled hiring.", href: ROUTES.hire },
   { n: "05", t: "Institutions & Franchise", d: "Colleges, ITIs and skill centres.", href: ROUTES.institutions },
@@ -180,7 +179,7 @@ export const TRACKS = [
     cta: "Find Work",
     href: ROUTES.findWork,
     steps: [
-      { n: 1, t: "Register in two minutes", d: "Name, mobile number, skill and city. No CV needed." },
+      { n: 1, t: "Register in 60 seconds", d: "What work you do, where, your experience and mobile OTP. No CV needed." },
       { n: 2, t: "Get verified", d: "Upload your ID or licence. Our team confirms your skill by phone or in person." },
       { n: 3, t: "Get called for jobs", d: "Employers see your verified profile and contact you directly. You agree the wage with them." },
     ],
@@ -204,15 +203,6 @@ export const PIPELINE = [
   { n: "04", t: "Approved", d: "Profile goes live with each completed check listed. Never a blanket “fully verified”.", delay: 1350, ring: "#E8912D", check: "#E8912D", dash: "none" },
 ];
 
-export const PRICES: [string, number, number][] = [
-  ["Drivers (LMV)", 1500, 2500],
-  ["Drivers (commercial / heavy)", 2500, 4000],
-  ["Forklift operators", 2000, 3000],
-  ["Warehouse helpers & pickers", 800, 1500],
-  ["Warehouse supervisors", 2500, 4000],
-  ["Other categories", 800, 3000],
-];
-
 export const COMPARE = [
   { k: "Pricing", old: "A margin hidden inside the monthly wage bill.", neu: "A one-time per-hire fee, published by category." },
   { k: "Matching", old: "Manual, by phone, often takes days.", neu: "Filtered by category, city and verification status." },
@@ -223,24 +213,25 @@ export const COMPARE = [
 /** How Bluecoller earns. Workers never pay to apply for a job. */
 export const REVENUE_MODEL = [
   ["Job seekers", "Free registration and job applications"],
-  ["Employers", "Published one-time per-hire fee"],
+  ["Employers", "Free first job posting, plans from ₹999, or pay per hire"],
+  ["Employers, credits", "Contact unlocks and job boosts"],
   ["Employers, bulk hiring", "RFQ or managed recruitment fee"],
-  ["Recruitment partners", "Annual verified-partner subscription"],
+  ["Recruitment partners & contractors", "Staffing Pro and Contractor Workforce Management plans"],
   ["Training institutes", "Institutional partnership packages"],
   ["Individual learners", "Course fees, where applicable"],
   ["Franchisees", "Initial onboarding and annual brand fee"],
-  ["Skill assessment", "Assessment fee, where applicable"],
+  ["Bluecoller Verified", "Optional document, experience and skill checks"],
   ["Corporate employers", "Custom workforce and training contracts"],
 ];
 
 export const FAQS = [
   {
     q: "How is this different from a staffing agency?",
-    a: "An agency places workers on its own payroll or adds a margin to their wage, and you don't see who is coming or what the margin is. Bluecoller shows you verified profiles before you commit, you hire directly, and you pay a published one-time fee per hire. There's no lock-in contract.",
+    a: "An agency places workers on its own payroll or adds a margin to their wage, and you don't see who is coming or what the margin is. Bluecoller shows you verified profiles before you commit, you hire directly, and you pay a published plan or per-hire fee. There's no lock-in contract.",
   },
   {
     q: "Do workers pay anything?",
-    a: "No. Registering, creating a skill profile and applying for jobs is free for workers. Some training courses and skill assessments may carry a fee; that fee is always shown before you enrol.",
+    a: "No. Registering, creating your Workforce Passport and applying for jobs is free for workers, forever. Some training courses and skill assessments may carry a fee; that fee is always shown before you enrol.",
   },
   {
     q: "What is a Workforce RFQ?",
@@ -264,8 +255,18 @@ export const FAQS = [
   },
   {
     q: "What does it cost employers?",
-    a: "Posting a requirement and viewing verified profiles is free. Employers pay a one-time fee per confirmed hire, by category, listed in the pricing table above. Bulk requirements raised as RFQs are quoted separately.",
+    a: "Your first job posting is free. After that, choose a plan (Starter ₹999 or Growth ₹2,999 per 3 months, Business ₹7,999 per year, plus GST) or pay a one-time fee per confirmed hire. Enterprise and bulk RFQ requirements are quoted separately. See the pricing page for details.",
   },
+];
+
+/** Ways a worker can join. Status says what is live today. */
+export const JOIN_WAYS: { t: string; d: string; status: string }[] = [
+  { t: "Register online in 60 seconds", d: "Tell us what work you do, where you want to work and how far, your experience, then confirm your mobile with an OTP.", status: "Available" },
+  { t: "Assisted registration", d: "Registration camps and partner centres help workers who are not comfortable registering alone.", status: "Partner-delivered" },
+  { t: "WhatsApp & voice registration", d: "Register by sending a WhatsApp message or answering a short voice call.", status: "Upcoming" },
+  { t: "Refer a worker", d: "Know a good worker? Refer them and help them get found.", status: "Upcoming" },
+  { t: "Free skill check", d: "A short check that helps employers trust your skills.", status: "Upcoming" },
+  { t: "Your language", d: "Hindi, Gujarati and more regional languages are planned.", status: "Upcoming" },
 ];
 
 export const inr = (n: number) => n.toLocaleString("en-IN");

@@ -82,29 +82,41 @@ export const JOB_VS_RFQ = [
   { k: "Best for", old: "One vacancy, or a few people.", neu: "10, 50, 100 or 500+ workers." },
   { k: "Scope", old: "A single role in a single location.", neu: "Several roles, locations or shifts at once." },
   { k: "Who responds", old: "Individual verified workers apply.", neu: "Verified recruitment partners and contractors quote." },
-  { k: "Pricing", old: "Published one-time per-hire fee.", neu: "Quoted per requirement; you compare and award." },
+  { k: "Pricing", old: "First posting free, then a plan or per-hire fee.", neu: "Quoted per requirement; you compare and award." },
 ];
 
-/** The Skill Passport record, with an example worker. */
+/** The Workforce Passport record, with an example worker. */
 export const PASSPORT_RECORD: [string, string][] = [
-  ["Identity verification", "Completed"],
-  ["Education", "ITI Electrician"],
-  ["Experience", "3 years"],
-  ["Technical skills", "Panel wiring, motor maintenance"],
-  ["Practical assessment", "82/100"],
-  ["Safety training", "Completed"],
-  ["Certificates", "Issuing authority and validity shown"],
-  ["Employment history", "Verified where the worker consents"],
-  ["Languages", "Hindi, Gujarati"],
-  ["Job preferences", "Ahmedabad, Vadodara"],
+  ["Worker ID", "BC-IND-GJ-AHM-000124"],
+  ["Trade", "Welder"],
+  ["Experience", "8 years"],
+  ["Location", "Ahmedabad"],
+  ["Availability", "Available immediately"],
+  ["Skills", "ARC/MIG welding, fabrication, cutting"],
+  ["Mobile", "Verified ✓"],
+  ["Experience check", "Verified ✓"],
+  ["Skill assessment", "Pending"],
+  ["Employment history", "Shared only with the worker's consent"],
 ];
 
+/** Six verification levels. "Bluecoller Certified" is shown only after a real assessment. */
 export const VERIFICATION_LABELS = [
-  { t: "Identity checked", d: "Government ID matched to the person, name and mobile number." },
-  { t: "Qualification verified", d: "Certificates checked with the issuing institute or board." },
-  { t: "Experience verified", d: "Declared experience confirmed with past employers or records." },
+  { t: "Mobile verified", d: "Mobile number confirmed with an OTP. Free for every worker." },
+  { t: "Identity / document verified", d: "Government ID or trade document checked and matched to the worker." },
+  { t: "Experience verified", d: "Declared experience confirmed with past employers, contractors or records." },
   { t: "Skill assessed", d: "A practical or oral assessment, scored and dated." },
-  { t: "Employer reference checked", d: "A call to a past employer or contractor, with the worker's consent." },
+  { t: "Employer verified", d: "A past or current employer has confirmed the worker's work on Bluecoller." },
+  { t: "Bluecoller Certified", d: "Awarded only when the worker has actually passed a Bluecoller assessment." },
+];
+
+/** Bluecoller Registration Partner programme. */
+export const REGISTRATION_PARTNERS = [
+  "Common Service Centres (CSCs)",
+  "NGOs and self-help groups",
+  "ITIs and polytechnics",
+  "Skill training centres",
+  "Labour contractors",
+  "Community and trade associations",
 ];
 
 export const FRANCHISE_FORMATS = [
@@ -148,6 +160,6 @@ export const ROADMAP = [
   {
     phase: "Phase 3",
     state: "Scaling nationally",
-    items: ["Franchise portal", "Skill Passport", "Training management", "Assessments", "Workforce analytics"],
+    items: ["Franchise portal", "Workforce Passport", "Training management", "Assessments", "Workforce analytics"],
   },
 ];

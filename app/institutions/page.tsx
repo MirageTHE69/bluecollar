@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/landing/EnquiryForm";
 import MarketingPage, { PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
-import { INSTITUTE_BENEFITS, INSTITUTION_SERVICES, PARTNER_TYPES } from "@/lib/site-content";
+import { INSTITUTE_BENEFITS, INSTITUTION_SERVICES, PARTNER_TYPES, REGISTRATION_PARTNERS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "For Institutions & Partners",
@@ -72,6 +72,25 @@ export default function InstitutionsPage() {
                 <div className="item-desc">{p.d}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="registration-partners" className="dark section">
+        <div className="dark-glow" />
+        <div className="wrap two-col" style={{ position: "relative" }}>
+          <div data-reveal="up" className="stack" style={{ gap: 20 }}>
+            <div className="eyebrow">BLUECOLLER REGISTRATION PARTNER</div>
+            <h2 className="h2">Help workers in your community get found.</h2>
+            <p className="body-lg on-dark">
+              Registration partners run assisted registration camps and help workers create their free Workforce
+              Passport. Every ITI graduate gets a digital employment profile, and contractors can digitise their
+              entire workforce free.
+            </p>
+          </div>
+          <div data-reveal="up" style={delay(120)} className="stack">
+            <div className="mono-label on-dark-muted">WHO CAN JOIN</div>
+            <Ticks items={REGISTRATION_PARTNERS} />
           </div>
         </div>
       </section>
