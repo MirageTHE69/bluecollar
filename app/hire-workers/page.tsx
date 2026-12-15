@@ -27,6 +27,9 @@ export default async function EmployerRegistrationPage() {
           <p style={{ margin: 0, fontSize: 15 }}>
             Already registered? <Link href="/login">Log in</Link>
           </p>
+          <p style={{ margin: 0, fontSize: 15 }}>
+            Hiring for clients? <Link href={ROUTES.registerAgency}>Register a staffing agency</Link>.
+          </p>
         </div>
         <EmployerForm />
       </main>

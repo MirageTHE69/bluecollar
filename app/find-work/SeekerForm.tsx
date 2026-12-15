@@ -146,7 +146,7 @@ export default function SeekerForm({ dict, launchRoles, sectors }: Props) {
         {uploading ? t.uploading : pending ? t.submitting : t.submit}
       </button>
       <p className="fine-print" style={{ marginTop: -16 }}>
-        {t.termsBefore} <a href="#">{t.workerTerms}</a> {t.and} <a href="#">{t.privacy}</a>.
+        {t.termsBefore} <a href="/legal/terms">{t.workerTerms}</a> {t.and} <a href="/legal/privacy">{t.privacy}</a>.
       </p>
     </form>
   );

@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { AGENCY_COMPANY_TYPE } from "../lib/agency";
 import { ANON, SERVICE, createDb, user, type TestDb } from "./db";
 
 /**
@@ -159,6 +160,25 @@ describe("verification status", () => {
     await expect(
       t.as(user(id.pendingEmployer), (q) => q("update employers set status = 'approved' where id = $1", [id.pendingEmployer])),
     ).rejects.toThrow("PROTECTED_FIELD");
+  });
+
+  it("requires admin approval before a newly registered staffing agency can post jobs", async () => {
+    const uid = await t.createUser("agency@example.com");
+    const agency = user(uid);
+    await t.as(agency, (q) => q("select register_profile('employer', '9876453210')"));
+    const [account] = await t.as(agency, (q) =>
+      q(
+        "insert into employers (id, company_name, contact_person, city, company_type) values ($1, 'Staffing Test', 'Contact', 'Vadodara', $2) returning company_type, status",
+        [uid, AGENCY_COMPANY_TYPE],
+      ),
+    );
+    expect(account).toEqual({ company_type: AGENCY_COMPANY_TYPE, status: "pending" });
+    const postJob = () => t.as(agency, (q) =>
+      q("insert into jobs (employer_id, role_id, quantity, city, status) values ($1, $2, 1, 'Vadodara', 'closed') returning employer_id", [uid, roleId]),
+    );
+    await expect(postJob()).rejects.toThrow(/row-level security/);
+    await t.as(user(id.admin), (q) => q("update employers set status = 'approved' where id = $1", [uid]));
+    await expect(postJob()).resolves.toEqual([{ employer_id: uid }]);
   });
 
   it("lets an admin set checks and status", async () => {

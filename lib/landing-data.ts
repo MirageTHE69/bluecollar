@@ -1,6 +1,9 @@
+import { AGENCY_SIGNUP } from "./agency";
+
 export const ROUTES = {
   home: "/",
   hire: "/hire-workers",
+  registerAgency: AGENCY_SIGNUP,
   findWork: "/find-work",
   login: "/login",
   workerJobs: "/w/jobs",
@@ -34,6 +37,7 @@ export const NAV: NavItem[] = [
     label: "Hire Workforce",
     items: [
       { label: "Post a requirement", desc: "Hire one or a few workers", href: ROUTES.hire },
+      { label: "Register a staffing agency", desc: "Hire workers for client assignments", href: ROUTES.registerAgency },
       { label: "Bulk hiring", desc: "10 to 500+ workers via RFQ", href: ROUTES.rfq },
       { label: "Employer services", desc: "Individual, bulk, skilled, training", href: `${ROUTES.about}#employers` },
       { label: "Pricing", desc: "Plans from ₹900 + GST, first job free", href: ROUTES.pricing },

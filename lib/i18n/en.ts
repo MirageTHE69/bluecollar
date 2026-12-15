@@ -63,7 +63,7 @@ export const en = {
       },
       approved: {
         title: "You are verified.",
-        body: "Employers can now see your profile. Jobs that match your skill will appear here soon.",
+          body: "You can now apply to jobs that match your skills.",
       },
       rejected: {
         title: "We could not verify you yet.",
@@ -97,6 +97,7 @@ export const en = {
       other: "Document",
     },
     addDoc: "Upload ID or licence",
+      contactSupport: "Contact support",
     uploaded: "Uploaded. Our team will review it.",
   },
   jobs: {

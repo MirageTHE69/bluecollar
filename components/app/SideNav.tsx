@@ -11,6 +11,7 @@ export type NavIcon =
   | "wallet"
   | "workers"
   | "employers"
+  | "agency"
   | "payments"
   | "messages"
   | "settings";
@@ -26,6 +27,7 @@ const ICONS: Record<NavIcon | "logout", string> = {
   wallet: "M3 7h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3z M3 7V5h13v2 M16 13h2",
   workers: "M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7z M2.5 20a6.5 6.5 0 0 1 13 0 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14.5a6 6 0 0 1 3.5 5.5",
   employers: "M4 21V4h10v17 M14 9h6v12 M2 21h20 M7.5 8h3 M7.5 12h3 M7.5 16h3",
+  agency: "M3 8h7V4H3z M14 8h7V4h-7z M8.5 20h7v-4h-7z M6.5 8v4h11V8 M12 12v4",
   payments: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M9 8h6 M9 11h6 M9 8c4 0 4 6 0 6l4 4",
   messages: "M3 6h18v12H3z M3 7l9 6 9-6",
   settings: "M4 7h10 M18 7h2 M4 17h2 M10 17h10 M16 5v4 M8 15v4",

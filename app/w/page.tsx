@@ -1,4 +1,6 @@
+import Link from "next/link";
 import LanguageToggle from "@/components/LanguageToggle";
+import DashboardTile from "@/components/app/DashboardTile";
 import StatusPill from "@/components/app/StatusPill";
 import { requireRole } from "@/lib/auth/dal";
 import { getDictionary, getLocale, roleLabel } from "@/lib/i18n";
@@ -42,19 +44,26 @@ export default async function WorkerHomePage() {
   const roleNames = (roles ?? []).map((r) => (r.roles as unknown as { name: string }).name);
 
   return (
-    <div className="stack" style={{ gap: 28, maxWidth: 720 }}>
-      <LanguageToggle current={locale} />
-
-      <div className="stack" style={{ gap: 8 }}>
-        <div className="eyebrow">{t.eyebrow}</div>
-        <h1 className="form-h1" style={{ fontSize: "clamp(28px,5vw,40px)" }}>
+    <div className="dashboard">
+      <header className="dashboard-banner">
+        <div className="dashboard-banner-top">
+          <div className="eyebrow">{t.eyebrow}</div>
+          <LanguageToggle current={locale} />
+        </div>
+        <h1 className="form-h1 dashboard-title">
           {t.hello} {worker.full_name}
         </h1>
-      </div>
+        <div role="status">
+          <strong>{t.status[status].title}</strong>
+          <p>{t.status[status].body}</p>
+        </div>
+        {status === "rejected" && <Link href="/contact" className="btn btn-sm btn-primary">{t.contactSupport}</Link>}
+        {status === "pending" && !docs?.length && <a href="#worker-documents" className="btn btn-sm btn-primary">{t.addDoc}</a>}
+      </header>
 
-      <section className={`panel status-${status}`} role="status">
-        <div className="success-title">{t.status[status].title}</div>
-        <div className="success-body">{t.status[status].body}</div>
+      <section className="dashboard-actions" aria-label={dict.common.workerArea}>
+        <DashboardTile href="/w/jobs" icon="jobs" label={dict.jobs.title} />
+        <DashboardTile href="/w/applications" icon="applied" label={dict.applications.title} />
       </section>
 
       <section className="panel">
@@ -94,7 +103,7 @@ export default async function WorkerHomePage() {
         </ul>
       </section>
 
-      <section className="panel">
+      <section className="panel" id="worker-documents">
         <h2 className="panel-title">{t.docsTitle}</h2>
         {docs && docs.length > 0 ? (
           <ul className="rows">

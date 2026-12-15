@@ -58,14 +58,17 @@ export async function setDocumentStatus(form: FormData) {
   revalidatePath("/admin", "layout");
 }
 
-export async function setEmployerStatus(form: FormData) {
+export async function setEmployerStatus(_prev: AdminState, form: FormData): Promise<AdminState> {
   const { supabase } = await adminClient();
   const id = field(form, "employer_id");
   const status = field(form, "status");
-  if (!UUID.test(id) || !REVIEW_VALUES.includes(status)) return;
+  if (!UUID.test(id) || !REVIEW_VALUES.includes(status)) return { error: "Choose a valid account and status." };
 
-  await supabase.from("employers").update({ status }).eq("id", id);
+  const { data, error } = await supabase.from("employers").update({ status }).eq("id", id).select("id").maybeSingle();
+  if (error || !data) return { error: "The review could not be saved. Refresh the page and try again." };
   revalidatePath("/admin", "layout");
+  revalidatePath("/e", "layout");
+  return { ok: true };
 }
 
 // ───────────── Payments ─────────────

@@ -35,12 +35,13 @@ await page.fill('input[name="password"]', PASSWORD);
 await page.click('button[type="submit"]');
 await page.waitForURL("**/admin");
 check("correct password lands on /admin", path() === "/admin");
-check("admin home shows the four queues", (await page.locator(".tile").count()) === 4);
+check("admin home shows the five queues", (await page.locator(".tile").count()) === 5);
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/admin-home.png` });
 
 for (const [url, heading] of [
   ["/admin/verification", "Workers"],
   ["/admin/employers", "Employers"],
+  ["/admin/agencies", "Agencies"],
   ["/admin/messages", "Messages"],
 ] as const) {
   const res = await page.goto(`${BASE}${url}`);

@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { AGENCY_COMPANY_TYPE, EMPLOYER_COMPANY_TYPES } from "@/lib/agency";
 import { ROLE_HOME, type UserRole } from "@/lib/auth/roles";
 import { isSupabaseConfigured } from "@/lib/env";
 import { LOCALE_COOKIE, getLocale, isLocale } from "@/lib/i18n";
@@ -112,7 +113,7 @@ export async function signUpWorker(_prev: FormState, form: FormData): Promise<Fo
   return { ok: true, userId: account.userId };
 }
 
-export async function signUpEmployer(_prev: FormState, form: FormData): Promise<FormState> {
+async function registerHiringAccount(form: FormData, agency: boolean): Promise<FormState> {
   const fields = {
     company_name: field(form, "company_name"),
     contact_person: field(form, "contact_person"),
@@ -123,6 +124,8 @@ export async function signUpEmployer(_prev: FormState, form: FormData): Promise<
   const fail = (error: FormError): FormState => ({ error, fields });
 
   const city = field(form, "city");
+  const requestedType = field(form, "company_type");
+  const companyType = agency ? AGENCY_COMPANY_TYPE : EMPLOYER_COMPANY_TYPES.includes(requestedType) ? requestedType : null;
   if (!fields.company_name || !fields.contact_person) return fail("REQUIRED");
   const accountError = checkAccountFields(form);
   if (accountError) return fail(accountError);
@@ -138,7 +141,7 @@ export async function signUpEmployer(_prev: FormState, form: FormData): Promise<
     company_name: fields.company_name,
     contact_person: fields.contact_person,
     email: fields.email.toLowerCase(),
-    company_type: field(form, "company_type") || null,
+    company_type: companyType,
     gst_pan: fields.gst_pan || null,
     city,
     initial_need: {
@@ -152,6 +155,14 @@ export async function signUpEmployer(_prev: FormState, form: FormData): Promise<
     return fail("UNKNOWN");
   }
   redirect(ROLE_HOME.employer);
+}
+
+export async function signUpEmployer(_prev: FormState, form: FormData): Promise<FormState> {
+  return registerHiringAccount(form, false);
+}
+
+export async function signUpAgency(_prev: FormState, form: FormData): Promise<FormState> {
+  return registerHiringAccount(form, true);
 }
 
 export async function logIn(_prev: FormState, form: FormData): Promise<FormState> {

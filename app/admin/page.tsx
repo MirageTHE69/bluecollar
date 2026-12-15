@@ -1,4 +1,5 @@
-import Link from "next/link";
+import DashboardTile from "@/components/app/DashboardTile";
+import { AGENCY_COMPANY_TYPE, AGENCY_REVIEW, DIRECT_EMPLOYER_FILTER } from "@/lib/agency";
 import { requireRole } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
@@ -9,43 +10,35 @@ export default async function AdminHomePage() {
   const count = async (table: string, status?: string) => {
     let query = supabase.from(table).select("*", { count: "exact", head: true });
     if (status) query = query.eq("status", status);
-    return (await query).count ?? 0;
+    return (await query).count ?? undefined;
   };
 
-  const [pendingWorkers, verifiedWorkers, pendingEmployers, approvedEmployers, pendingDocs, messages, pendingPayments, openJobs] = await Promise.all([
+  const pendingHiring = () => supabase.from("employers").select("id", { count: "exact", head: true }).eq("status", "pending");
+  const [pendingWorkers, pendingDocs, { count: pendingEmployers }, { count: pendingAgencies }, pendingPayments, messages] = await Promise.all([
     count("workers", "pending"),
-    count("workers", "approved"),
-    count("employers", "pending"),
-    count("employers", "approved"),
     count("worker_documents", "pending"),
-    count("contact_messages"),
+    pendingHiring().or(DIRECT_EMPLOYER_FILTER),
+    pendingHiring().eq("company_type", AGENCY_COMPANY_TYPE),
     count("payment_claims", "pending"),
-    count("jobs", "open"),
+    count("contact_messages"),
   ]);
 
   const tiles = [
-    { href: "/admin/verification", n: pendingWorkers, label: "Workers waiting for verification", sub: `${verifiedWorkers} verified · ${pendingDocs} ${pendingDocs === 1 ? "document" : "documents"} to review` },
-    { href: "/admin/employers", n: pendingEmployers, label: "Employers waiting for approval", sub: `${approvedEmployers} approved` },
-    { href: "/admin/payments", n: pendingPayments, label: "Payments to confirm", sub: `${openJobs} open jobs on the platform` },
-    { href: "/admin/messages", n: messages, label: "Contact messages", sub: "From the website contact form" },
-  ];
+    { href: "/admin/verification", value: pendingWorkers, icon: "workers", label: "Workers to verify", detail: pendingDocs === undefined ? undefined : `${pendingDocs} ${pendingDocs === 1 ? "document" : "documents"} to review` },
+    { href: "/admin/employers", value: pendingEmployers ?? undefined, icon: "employers", label: "Employers to approve" },
+    { href: AGENCY_REVIEW, value: pendingAgencies ?? undefined, icon: "agency", label: "Agencies to approve" },
+    { href: "/admin/payments", value: pendingPayments, icon: "payments", label: "Payments to confirm" },
+    { href: "/admin/messages", value: messages, icon: "messages", label: "Website enquiries" },
+  ] as const;
 
   return (
-    <div className="stack" style={{ gap: 28 }}>
-      <div className="stack" style={{ gap: 8 }}>
-        <div className="eyebrow">ADMIN</div>
-        <h1 className="form-h1" style={{ fontSize: "clamp(28px,5vw,40px)" }}>
-          Today&apos;s queue
-        </h1>
-      </div>
+    <div className="dashboard">
+      <header className="dashboard-banner dashboard-banner-admin">
+        <h1 className="form-h1 dashboard-title">Review queue</h1>
+        <p>Verify workers, approve hiring accounts, and review payments and enquiries.</p>
+      </header>
       <div className="tile-grid">
-        {tiles.map((t) => (
-          <Link key={t.href} href={t.href} className="panel tile">
-            <span className="tile-n">{t.n}</span>
-            <span className="tile-label">{t.label}</span>
-            <span className="tile-sub">{t.sub}</span>
-          </Link>
-        ))}
+        {tiles.map((tile) => <DashboardTile key={tile.href} {...tile} />)}
       </div>
     </div>
   );

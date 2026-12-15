@@ -1,12 +1,16 @@
 import Link from "next/link";
+import DashboardTile from "@/components/app/DashboardTile";
+import StatusPill from "@/components/app/StatusPill";
+import { AGENCY_COMPANY_TYPE } from "@/lib/agency";
 import { requireRole } from "@/lib/auth/dal";
+import { JOB_STATUS_LABEL, JOB_STATUS_TONE, type JobStatus } from "@/lib/jobs";
 import { formatInr } from "@/lib/pricing";
 import { createClient } from "@/lib/supabase/server";
 
 const STATUS = {
   pending: {
     title: "Your account is being reviewed.",
-    body: "Our team checks every company before it can post jobs. We'll call you on your mobile number, usually within one working day.",
+    body: "Our team will call the registered contact to verify your details. You can post jobs after approval.",
   },
   approved: {
     title: "Your account is approved.",
@@ -33,12 +37,14 @@ export default async function EmployerHomePage() {
 
   const status = employer.status as keyof typeof STATUS;
   const approved = status === "approved";
+  const agency = employer.company_type === AGENCY_COMPANY_TYPE;
 
-  const [{ count: openJobs }, { count: applicants }, { count: unlocked }, { data: balance }] = await Promise.all([
+  const [{ count: openJobs }, { count: applicants }, { count: unlocked }, { data: balance }, { data: recentJobs }] = await Promise.all([
     supabase.from("jobs").select("*", { count: "exact", head: true }).eq("employer_id", profile.id).eq("status", "open"),
-    supabase.from("candidate_cards").select("*", { count: "exact", head: true }).eq("application_status", "applied"),
+    supabase.from("candidate_cards").select("*", { count: "exact", head: true }).eq("application_status", "applied").eq("unlocked", false),
     supabase.from("unlocks").select("*", { count: "exact", head: true }),
     supabase.rpc("wallet_balance"),
+    supabase.from("jobs").select("id, city, quantity, status, roles(name)").eq("employer_id", profile.id).order("created_at", { ascending: false }).limit(4),
   ]);
 
   const details: [string, string | null][] = [
@@ -51,57 +57,68 @@ export default async function EmployerHomePage() {
   ];
 
   return (
-    <div className="stack" style={{ gap: 28 }}>
-      <div className="page-head">
-        <div className="stack" style={{ gap: 8 }}>
-          <div className="eyebrow">EMPLOYER DASHBOARD</div>
-          <h1 className="form-h1" style={{ fontSize: "clamp(28px,5vw,40px)" }}>
-            {employer.company_name}
-          </h1>
+    <div className="dashboard">
+      <header className="dashboard-banner">
+        <div className="eyebrow">{agency ? "Staffing agency" : "Employer dashboard"}</div>
+        <h1 className="form-h1 dashboard-title">{employer.company_name}</h1>
+        <div role="status">
+          <strong>{STATUS[status].title}</strong>
+          <p>{STATUS[status].body}</p>
         </div>
-        {approved && (
-          <Link href="/e/jobs/new" className="btn btn-sm btn-primary">
-            Post a job
-          </Link>
-        )}
-      </div>
+        {approved && <Link href="/e/jobs/new" className="btn btn-sm btn-primary">Post a job</Link>}
+        {status === "rejected" && <Link href="/contact" className="btn btn-sm btn-primary">Contact support</Link>}
+      </header>
 
-      {approved ? (
+      {approved && (
         <div className="tile-grid">
-          <Link href="/e/jobs" className="panel tile">
-            <span className="tile-n">{openJobs ?? 0}</span>
-            <span className="tile-label">Open jobs</span>
-            <span className="tile-sub">{applicants ?? 0} applicants waiting for you</span>
-          </Link>
-          <Link href="/e/jobs" className="panel tile">
-            <span className="tile-n">{unlocked ?? 0}</span>
-            <span className="tile-label">Contacts unlocked</span>
-            <span className="tile-sub">Names and phone numbers you can call</span>
-          </Link>
-          <Link href="/e/wallet" className="panel tile">
-            <span className="tile-n">{formatInr(Number(balance ?? 0))}</span>
-            <span className="tile-label">Wallet balance</span>
-            <span className="tile-sub">Add money by UPI or bank transfer</span>
-          </Link>
+          <DashboardTile href="/e/jobs" icon="jobs" value={openJobs ?? undefined} label="Open jobs" />
+          <DashboardTile href="/e/jobs" icon="workers" value={applicants ?? undefined} label="Applicants to review" detail={unlocked === null ? undefined : `${unlocked} contacts unlocked`} />
+          <DashboardTile href="/e/wallet" icon="wallet" value={balance === null ? undefined : formatInr(Number(balance))} label="Wallet balance" detail="Top up by UPI or bank transfer" />
         </div>
-      ) : (
-        <section className={`panel status-${status}`} role="status">
-          <div className="success-title">{STATUS[status].title}</div>
-          <div className="success-body">{STATUS[status].body}</div>
-        </section>
       )}
 
-      <section className="panel" style={{ maxWidth: 720 }}>
-        <h2 className="panel-title">Company details</h2>
-        <ul className="rows">
-          {details.map(([label, value]) => (
-            <li key={label} className="row">
-              <span>{label}</span>
-              <span>{value || "—"}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="dashboard-split">
+        {approved && (
+          <section className="panel">
+            <div className="dashboard-panel-head">
+              <h2 className="panel-title">Recent jobs</h2>
+              <Link href="/e/jobs">View all</Link>
+            </div>
+            {recentJobs === null ? (
+              <p className="tile-sub">We couldn&apos;t load your jobs. Refresh the page to try again.</p>
+            ) : recentJobs.length ? (
+              <ul className="rows">
+                {recentJobs.map((job) => {
+                  const role = job.roles as unknown as { name: string } | null;
+                  const jobStatus = job.status as JobStatus;
+                  return (
+                    <li className="row row-wrap" key={job.id}>
+                      <div className="dashboard-job">
+                        <Link href={`/e/jobs/${job.id}`}>{role?.name ?? "Job details"}</Link>
+                        <span className="tile-sub">{job.city} · {job.quantity} needed</span>
+                      </div>
+                      <StatusPill tone={JOB_STATUS_TONE[jobStatus]}>{JOB_STATUS_LABEL[jobStatus]}</StatusPill>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="tile-sub">Your job posts will appear here. <Link href="/e/jobs/new">Post your first job</Link>.</p>
+            )}
+          </section>
+        )}
+        <section className="panel">
+          <h2 className="panel-title">{agency ? "Agency details" : "Company details"}</h2>
+          <ul className="rows">
+            {details.map(([label, value]) => (
+              <li key={label} className="row">
+                <span>{label}</span>
+                <span>{value || "—"}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }

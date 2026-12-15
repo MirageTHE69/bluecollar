@@ -46,7 +46,7 @@ export default function AppShell({
             </span>
           </div>
           <form action={logOut}>
-            <button className="side-link logout-btn">
+            <button className="side-link logout-btn" aria-label={logOutLabel}>
               <Icon name="logout" />
               <span className="side-label">{logOutLabel}</span>
             </button>
