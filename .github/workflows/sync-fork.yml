@@ -1,0 +1,22 @@
+# Keeps forks of this repository up to date with MirageTHE69/bluecollar.
+# It only runs in forks (never in the original repository). A fork owner turns it on once:
+# Actions tab -> "I understand my workflows, go ahead and enable them".
+name: Sync fork with upstream
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # daily, 06:00 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository != 'MirageTHE69/bluecollar'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream main into this fork
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh repo sync "$GITHUB_REPOSITORY" --source MirageTHE69/bluecollar --branch main
