@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingPage, { PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { ROUTES } from "@/lib/landing-data";
 import { CREDITS, EMPLOYER_PLANS, PARTNER_PLANS, PAY_PER_HIRE, VERIFICATION_FEES } from "@/lib/plans";
 
@@ -30,6 +31,7 @@ export default function PricingPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.warehouse}
         eyebrow="PRICING"
         title="Free for workers."
         accent="Simple plans for employers."

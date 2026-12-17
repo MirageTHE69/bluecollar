@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingPage, { Icon, PageHero, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { INDUSTRIES } from "@/lib/industries";
 import { CURRENT_COVERAGE, ROUTES } from "@/lib/landing-data";
 
@@ -13,6 +14,7 @@ export default function IndustriesPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.mechanic}
         eyebrow="INDUSTRIES & OCCUPATIONS"
         title="Opportunities across"
         accent="industries and occupations."

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import EnquiryForm from "@/components/landing/EnquiryForm";
 import MarketingPage, { PageHero, SectionHead, StatusTag, Ticks, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { FUTURE_COURSES, ROUTES } from "@/lib/landing-data";
 import { COURSE_FAMILIES, COURSE_PAGE_ITEMS, INSTITUTE_BENEFITS } from "@/lib/site-content";
 
@@ -14,6 +15,7 @@ export default function SkillDevelopmentPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.technician}
         eyebrow="SKILL DEVELOPMENT & TRAINING"
         title="Skills that build careers."
         accent="Training that connects to industry."

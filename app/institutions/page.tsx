@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/landing/EnquiryForm";
 import MarketingPage, { PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { INSTITUTE_BENEFITS, INSTITUTION_SERVICES, PARTNER_TYPES, REGISTRATION_PARTNERS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function InstitutionsPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.electronicsTrainer}
         eyebrow="FOR COLLEGES, ITIs & TRAINING INSTITUTIONS"
         title="Connecting academic learning"
         accent="with real workplace opportunities."

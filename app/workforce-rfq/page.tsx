@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EnquiryForm from "@/components/landing/EnquiryForm";
-import MarketingPage, { PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
+import MarketingPage, { Photo, PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { ROUTES } from "@/lib/landing-data";
 import { JOB_VS_RFQ, RFQ_QUOTE_ITEMS, RFQ_STEPS } from "@/lib/site-content";
 
@@ -25,6 +26,8 @@ export default function WorkforceRfqPage() {
           </p>
         }
         aside={
+          <div className="hero-stack">
+          <Photo photo={PHOTOS.constructionTeam} className="hero-photo" eager />
           <div className="stat-pair">
             <div className="stat">
               <span className="stat-n">10–500+</span>
@@ -38,6 +41,7 @@ export default function WorkforceRfqPage() {
               <span className="stat-n">Verified</span>
               <span className="stat-l">Companies and partners checked first</span>
             </div>
+          </div>
           </div>
         }
       >

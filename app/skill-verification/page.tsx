@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingPage, { PageHero, SectionHead, delay, draw } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { PIPELINE, ROUTES } from "@/lib/landing-data";
 import { PASSPORT_RECORD, VERIFICATION_LABELS } from "@/lib/site-content";
 
@@ -13,6 +14,7 @@ export default function SkillVerificationPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.welder}
         eyebrow="TRUST & VERIFICATION"
         title="Verification you can read,"
         accent="check by check."

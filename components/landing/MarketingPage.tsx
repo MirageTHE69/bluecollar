@@ -2,11 +2,42 @@ import type { CSSProperties, ReactNode } from "react";
 import LandingMotion from "@/components/landing/LandingMotion";
 import SiteFooter from "@/components/landing/SiteFooter";
 import SiteNav from "@/components/landing/SiteNav";
+import type { SitePhoto } from "@/lib/photos";
 
 /** Stagger delay for a [data-reveal] element. */
 export const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 /** Extra delay before a [data-draw] stroke starts drawing. */
 export const draw = (ms: number) => ({ "--draw": `${ms}ms` }) as CSSProperties;
+
+/** A site photo, cropped to its frame. `eager` for above-the-fold images. */
+export function Photo({
+  photo,
+  className = "",
+  eager = false,
+  caption,
+}: {
+  photo: SitePhoto;
+  className?: string;
+  eager?: boolean;
+  caption?: ReactNode;
+}) {
+  return (
+    <figure className={`photo ${className}`}>
+      {/* Pre-optimised WebP in /public; plain img keeps static export simple. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.w}
+        height={photo.h}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+        decoding="async"
+      />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
 
 /** Nav, scroll motion and footer around a marketing page. */
 export default function MarketingPage({ children }: { children: ReactNode }) {
@@ -28,6 +59,7 @@ export function PageHero({
   lede,
   children,
   aside,
+  image,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -35,7 +67,9 @@ export function PageHero({
   lede: ReactNode;
   children?: ReactNode;
   aside?: ReactNode;
+  image?: SitePhoto;
 }) {
+  if (image && !aside) aside = <Photo photo={image} className="hero-photo" eager />;
   return (
     <header id="top" className="hero hero-sub">
       <div className="hero-blobs" data-parallax>

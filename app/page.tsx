@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Faq from "@/components/landing/Faq";
-import MarketingPage, { Icon, SectionHead, StatusTag, Ticks, delay, draw } from "@/components/landing/MarketingPage";
+import MarketingPage, { Icon, Photo, SectionHead, StatusTag, Ticks, delay, draw } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { INDUSTRIES } from "@/lib/industries";
 import {
   AUDIENCES,
@@ -16,6 +17,18 @@ import {
   WHY,
 } from "@/lib/landing-data";
 import { EMPLOYER_PLANS } from "@/lib/plans";
+
+/** One photo per audience card, in AUDIENCES order. */
+const AUD_PHOTOS = [PHOTOS.factoryWorker, PHOTOS.warehouse, PHOTOS.electronicsTrainer, PHOTOS.acTrainingLab];
+
+/** The "real work" mosaic. The first tile is the large one. */
+const MOSAIC = [
+  { photo: PHOTOS.welder, t: "Welding & fabrication" },
+  { photo: PHOTOS.textileWorker, t: "Textiles & apparel" },
+  { photo: PHOTOS.warehousePicker, t: "Warehousing" },
+  { photo: PHOTOS.electrician, t: "Electrical" },
+  { photo: PHOTOS.mechanic, t: "Automotive" },
+];
 
 export default function LandingPage() {
   return (
@@ -68,7 +81,13 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div data-reveal="up" data-draw-group="1" style={delay(600)} className="profile-card">
+          <div data-reveal="up" style={delay(500)} className="hero-visual">
+            <Photo photo={PHOTOS.constructionSite} className="hero-visual-photo" eager />
+            <div className="hero-visual-tag">
+              <span className="coverage-dot" />
+              Hiring now in Ahmedabad &amp; Vadodara
+            </div>
+          <div data-draw-group="1" className="profile-card">
             <div className="row-between">
               <span className="mono-label">SAMPLE WORKFORCE PASSPORT</span>
               <span className="pill-approved">Available now</span>
@@ -106,6 +125,7 @@ export default function LandingPage() {
               Each check is listed on its own. No blanket &ldquo;fully verified&rdquo; badge.
             </div>
           </div>
+          </div>
         </div>
       </header>
 
@@ -122,13 +142,37 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ───── Real work mosaic ───── */}
+      <section className="section mosaic-section">
+        <div className="wrap stack" style={{ gap: 40 }}>
+          <div data-reveal="up" className="cat-head">
+            <SectionHead eyebrow="REAL WORK. REAL PEOPLE." title="Built for the people who build India." max={640} />
+            <p className="body-lg mosaic-lede">
+              Welders, tailors, electricians, drivers, warehouse teams and technicians. Skilled work deserves a
+              profile that shows it.
+            </p>
+          </div>
+          <div className="mosaic">
+            {MOSAIC.map((m, i) => (
+              <Photo
+                key={m.t}
+                photo={m.photo}
+                className={`mosaic-tile${i === 0 ? " is-big" : ""}`}
+                caption={m.t}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ───── 2 · Who we serve ───── */}
       <section id="who" className="section">
         <div className="wrap stack" style={{ gap: 48 }}>
           <SectionHead eyebrow="WHO WE SERVE" title="One platform. Four important communities." />
           <div className="aud-grid">
             {AUDIENCES.map((a, i) => (
-              <Link key={a.t} href={a.href} className="aud-card" data-reveal="up" style={delay(i * 80)}>
+              <Link key={a.t} href={a.href} className="aud-card has-photo" data-reveal="up" style={delay(i * 80)}>
+                <Photo photo={AUD_PHOTOS[i]} className="aud-photo" />
                 <span className="aud-icon">
                   <Icon d={a.icon} size={26} />
                 </span>
@@ -207,6 +251,7 @@ export default function LandingPage() {
                 Explore Skill Development<span aria-hidden="true">→</span>
               </Link>
             </div>
+            <Photo photo={PHOTOS.technician} className="section-photo" caption="Hands-on technician training, New Delhi" />
           </div>
           <div className="course-list">
             {FUTURE_COURSES.map((c, i) => (
@@ -239,6 +284,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="stack" style={{ gap: 14 }}>
+            <Photo photo={PHOTOS.team} className="section-photo is-short" />
             <div className="mono-label">EMPLOYERS CAN</div>
             <Ticks items={EMPLOYER_CAN} />
           </div>
@@ -247,6 +293,7 @@ export default function LandingPage() {
 
       {/* ───── 6 · Workforce RFQs ───── */}
       <section id="rfq" className="dark section">
+        <div className="dark-photo" style={{ backgroundImage: `url(${PHOTOS.logistics.src})` }} />
         <div className="dark-glow" />
         <div className="wrap two-col" style={{ position: "relative", alignItems: "center" }}>
           <div data-reveal="up" className="stack" style={{ gap: 24 }}>
@@ -361,11 +408,14 @@ export default function LandingPage() {
       {/* ───── Ways to join ───── */}
       <section id="join" className="band section">
         <div className="wrap stack" style={{ gap: 48 }}>
-          <SectionHead
-            eyebrow="FOR WORKERS"
-            title="Your free work profile, in 60 seconds."
-            lede="No CV, no fee. Tell us what work you do and where, and employers can find you."
-          />
+          <div className="join-head">
+            <SectionHead
+              eyebrow="FOR WORKERS"
+              title="Your free work profile, in 60 seconds."
+              lede="No CV, no fee. Tell us what work you do and where, and employers can find you."
+            />
+            <Photo photo={PHOTOS.garmentWorker} className="section-photo is-short" />
+          </div>
           <div className="join-grid">
             {JOIN_WAYS.map((w, i) => (
               <div key={w.t} className="label-card" data-reveal="up" style={delay((i % 3) * 70)}>
@@ -439,7 +489,8 @@ export default function LandingPage() {
       </section>
 
       {/* ───── 8 · Join the network ───── */}
-      <section className="cta">
+      <section className="cta cta-photo">
+        <div className="cta-bg" style={{ backgroundImage: `url(${PHOTOS.constructionTeam.src})` }} />
         <svg viewBox="0 0 64 64" aria-hidden="true" className="cta-mark">
           <polygon points="8,33 16,25 29,38 29,53" fill="#FFFFFF" />
           <polygon points="33,38 50,13 58,20 33,53" fill="#FFFFFF" />

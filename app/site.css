@@ -1189,3 +1189,171 @@ header[id] {
 .dark .tick span { color: var(--amber); }
 .label-card .status { align-self: flex-start; }
 .plan-gst { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+
+/* ───────────── Photography ───────────── */
+.photo {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--line-soft);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 16px 12px;
+  background: linear-gradient(180deg, transparent, #15161bcc);
+  color: var(--white);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* Home hero: full photo, compact passport card overlapping only its bottom edge */
+.hero-visual {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 620px;
+}
+.hero-visual-photo {
+  aspect-ratio: 16 / 11;
+  border-radius: 20px;
+  box-shadow: 0 40px 80px -40px #15161b80;
+}
+.hero-visual-photo img { object-position: 60% 30%; }
+.hero-visual-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffffeb;
+  backdrop-filter: blur(6px);
+  font: 500 12px/1.3 var(--mono);
+  color: var(--ink);
+  box-shadow: 0 8px 24px -12px #15161b60;
+}
+.hero-visual .profile-card {
+  position: relative;
+  max-width: none;
+  margin: -64px 24px 0;
+  padding: 18px 20px;
+  gap: 12px;
+  box-shadow: 0 30px 60px -24px #15161b55;
+}
+.hero-visual .profile-card > .stack { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 10px !important; }
+.hero-visual .profile-title { font-size: 20px; }
+.hero-visual .profile-sub { font-size: 13px; }
+.hero-visual .check-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.hero-visual .check-row { padding: 10px 0; gap: 10px; }
+.hero-visual .check-row svg { width: 22px; height: 22px; }
+.hero-visual .check-title { font-size: 14px; }
+.hero-visual .check-desc { font-size: 12px; }
+.hero-visual .profile-card .card-note { display: none; }
+.hero-visual .pill-approved { white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero-visual { justify-self: stretch; max-width: none; }
+}
+@media (max-width: 520px) {
+  .hero-visual .profile-card { margin: -40px 12px 0; }
+  .hero-visual .check-list { grid-template-columns: 1fr; }
+}
+
+/* Inner-page hero photo */
+.hero-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  box-shadow: 0 40px 80px -40px #15161b80;
+}
+.hero-sub .hero-inner { align-items: center; }
+.hero-stack { display: flex; flex-direction: column; gap: 20px; }
+
+/* Mosaic */
+.mosaic-lede { max-width: 420px; margin: 0; color: var(--text-3); }
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(160px, 17vw, 250px);
+  gap: 14px;
+}
+.mosaic-tile.is-big { grid-column: span 2; grid-row: span 2; }
+.mosaic-tile img { transition: transform 0.6s var(--ease-reveal); }
+.mosaic-tile:hover img { transform: scale(1.04); }
+.mosaic-tile figcaption { font-size: 13px; padding: 48px 18px 16px; }
+.mosaic-tile.is-big figcaption { font-size: 15px; }
+@media (max-width: 760px) {
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+  .mosaic-tile.is-big { grid-column: span 2; grid-row: span 1; }
+}
+
+/* Audience cards with photos */
+.aud-card.has-photo { padding: 0 0 24px; overflow: hidden; }
+.aud-card.has-photo > :not(.aud-photo) { margin: 0 24px; }
+.aud-photo { aspect-ratio: 16 / 10; border-radius: 0; }
+.aud-photo img { transition: transform 0.6s var(--ease-reveal); }
+.aud-card:hover .aud-photo img { transform: scale(1.05); }
+.aud-card.has-photo .aud-icon {
+  margin-top: -50px !important;
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -12px #15161b50;
+}
+
+/* Section photos */
+.section-photo { aspect-ratio: 16 / 10; }
+.section-photo.is-short { aspect-ratio: 16 / 8; }
+.join-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 40px;
+  align-items: end;
+}
+
+/* Dark section photo background */
+.dark-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  filter: grayscale(0.3);
+  pointer-events: none;
+}
+.dark-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ink) 15%, #15161b99 60%, #15161b66);
+}
+
+/* CTA with photo */
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.hero-stack .stat-pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: none; }
+.hero-stack .stat { padding: 16px; }
+.hero-stack .stat-n { font-size: clamp(20px, 2vw, 28px); }
+@media (max-width: 560px) { .hero-stack .stat-pair { grid-template-columns: 1fr; } }
+.hero-visual .pill-approved { white-space: nowrap; }

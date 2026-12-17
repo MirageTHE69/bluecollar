@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import EnquiryForm from "@/components/landing/EnquiryForm";
 import MarketingPage, { Icon, PageHero, SectionHead, Ticks, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { FRANCHISE_FORMATS } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function FranchisePage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.acTrainingLab}
         eyebrow="FRANCHISE PARTNERSHIP"
         title="Build a skill development centre."
         accent="Become a Bluecoller franchise partner."

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarketingPage, { PageHero, SectionHead, delay } from "@/components/landing/MarketingPage";
+import { PHOTOS } from "@/lib/photos";
 import { COMPARE, EMPLOYER_SERVICES, PILLARS, REVENUE_MODEL, ROUTES } from "@/lib/landing-data";
 import { ENGINES, ROADMAP } from "@/lib/site-content";
 
@@ -13,6 +14,7 @@ export default function AboutPage() {
   return (
     <MarketingPage>
       <PageHero
+        image={PHOTOS.factoryWorker}
         eyebrow="ABOUT BLUECOLLER"
         title="India's workforce."
         accent="India's future."
